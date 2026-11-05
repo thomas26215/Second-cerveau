@@ -1,0 +1,13 @@
+# Corbeille d'Obsidian
+.trash/
+
+# Disposition des fenêtres : change à chaque clic, inutile à versionner
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Code des plugins (re-téléchargeable) — leurs réglages (data.json) restent versionnés
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+
+# Fichiers temporaires
+*.tmp.*

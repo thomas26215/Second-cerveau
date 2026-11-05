@@ -1,0 +1,101 @@
+/* =====================================================================
+   Polices Montserrat (reprises de Fraglings) — sans toucher aux couleurs
+   ---------------------------------------------------------------------
+     · Montserrat Black → titre de la note (44 px), titres H1-H6,
+                          dossiers de l'explorateur, nom du coffre,
+                          en-têtes de tableaux, gras (**…**)
+     · Montserrat Bold  → police par défaut : texte des notes, interface
+   Fichiers installés dans ~/.local/share/fonts/Montserrat.
+   Désactiver le snippet = retour aux polices de Blue Topaz.
+   ===================================================================== */
+
+/* @settings
+
+name: Polices Montserrat
+id: polices-montserrat
+settings:
+  -
+    id: fraglings-title-size
+    title: Taille du titre de note
+    description: "44 px = taille du titre FRAGLINGS dans le menu du jeu"
+    type: variable-number-slider
+    default: 44
+    min: 24
+    max: 72
+    step: 2
+    format: px
+  -
+    id: fraglings-titre-majuscules
+    title: Titre de note en majuscules
+    description: "Comme le logo FRAGLINGS"
+    type: class-toggle
+    default: false
+
+*/
+
+body {
+  --fraglings-black: "Montserrat Black", "Montserrat", var(--font-default);
+  --fraglings-bold: "Montserrat", var(--font-default);
+
+  /* Police par défaut = Montserrat Bold */
+  --font-interface-theme: var(--fraglings-bold);
+  --font-text-theme: var(--fraglings-bold);
+  --font-weight: 700;
+  --bold-weight: 900; /* le corps est déjà en Bold : le gras passe en Black */
+
+  /* Titre de la note */
+  --inline-title-font: var(--fraglings-black);
+  --inline-title-weight: 900;
+  --inline-title-size: var(--fraglings-title-size, 44px);
+  --inline-title-line-height: 1.1;
+
+  /* Titres */
+  --h1-font: var(--fraglings-black);
+  --h2-font: var(--fraglings-black);
+  --h3-font: var(--fraglings-black);
+  --h4-font: var(--fraglings-black);
+  --h5-font: var(--fraglings-black);
+  --h6-font: var(--fraglings-black);
+  --h1-weight: 900;
+  --h2-weight: 900;
+  --h3-weight: 900;
+  --h4-weight: 900;
+  --h5-weight: 900;
+  --h6-weight: 900;
+
+  /* Variables propres à Blue Topaz */
+  --font-family-strong: var(--fraglings-bold);
+  --font-family-tag: var(--fraglings-bold);
+  --font-family-folder-file-title: var(--fraglings-bold);
+  --font-family-vault: var(--fraglings-black);
+
+  /* Blue Topaz force une police « Segoe UI » sur body */
+  font-family: var(--font-interface);
+}
+
+.inline-title {
+  font-family: var(--inline-title-font);
+  font-weight: 900;
+  font-size: var(--inline-title-size);
+  letter-spacing: -0.01em;
+}
+
+:is(.markdown-rendered, .markdown-source-view) :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view .cm-header {
+  letter-spacing: -0.005em;
+}
+
+body.fraglings-titre-majuscules .inline-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Dossiers de l'explorateur en Black */
+.nav-folder-title {
+  font-weight: 900;
+}
+
+/* En-têtes de tableau en Black */
+:is(.markdown-rendered, .markdown-source-view) th {
+  font-weight: 900;
+}

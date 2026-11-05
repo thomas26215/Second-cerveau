@@ -1,0 +1,73 @@
+filters:
+  and:
+    - '!file.inFolder(".trash")'
+    - file.ext == "md"
+views:
+  - type: table
+    name: Tous les concepts
+    filters:
+      and:
+        - file.inFolder("Permanent")
+    order:
+      - file.name
+      - matiere
+      - theme
+      - chapitre
+      - tags
+    sort:
+      - property: matiere
+        direction: ASC
+      - property: theme
+        direction: ASC
+  - type: table
+    name: Pièges de QCM
+    filters:
+      and:
+        - file.hasTag("piege-qcm")
+    order:
+      - file.name
+      - matiere
+      - theme
+  - type: table
+    name: Formules
+    filters:
+      and:
+        - file.hasTag("formule")
+    order:
+      - file.name
+      - matiere
+      - theme
+  - type: table
+    name: Méthodes
+    filters:
+      or:
+        - file.hasTag("methode")
+        - type == "methode"
+    order:
+      - file.name
+      - matiere
+      - theme
+  - type: table
+    name: Cours
+    filters:
+      and:
+        - type == "cours"
+    order:
+      - file.name
+      - matiere
+      - chapitre
+      - titre
+    sort:
+      - property: matiere
+        direction: ASC
+      - property: chapitre
+        direction: ASC
+  - type: table
+    name: Exercices
+    filters:
+      and:
+        - type == "exercice"
+    order:
+      - file.name
+      - matiere
+      - chapitre

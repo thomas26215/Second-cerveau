@@ -1,0 +1,52 @@
+/* =====================================================================
+   Vue graphique — rendu plus lisible (par-dessus Blue Topaz)
+   Les couleurs des nœuds viennent des groupes de couleurs (graph.json) :
+     cyan = MOC / plans · orange = chapitres · violet = exercices
+     bleu = Ingénierie des exigences · vert = Maths · rose = Anglais
+     jaune = Apprentissages (CodinGame)
+   Ce fichier ne règle que le reste : liens, texte, survol, fond, panneau.
+   ===================================================================== */
+
+/* ---------- Mode sombre ---------- */
+body.theme-dark {
+  --graph-line: rgba(255, 255, 255, 0.13);            /* liens discrets */
+  --graph-line-fill-highlight: rgba(255, 255, 255, 0.85);
+  --graph-circle: #8b93a1;                             /* nœud sans groupe */
+  --graph-circle-outline: rgba(255, 255, 255, 0.9);    /* anneau de la note active */
+  --graph-circle-fill-highlight: #ffffff;
+  --graph-text-color: #e6e6e6;
+  --graph-unresolved: rgba(240, 128, 128, 0.55);
+  --graph-control-bg: rgba(20, 20, 24, 0.82);
+  --graph-glow: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Mode clair ---------- */
+body.theme-light {
+  --graph-line: rgba(0, 0, 0, 0.12);
+  --graph-line-fill-highlight: rgba(0, 0, 0, 0.75);
+  --graph-circle: #8a909b;
+  --graph-circle-outline: rgba(0, 0, 0, 0.8);
+  --graph-circle-fill-highlight: #111111;
+  --graph-text-color: #2b2b2b;
+  --graph-unresolved: rgba(219, 78, 78, 0.55);
+  --graph-control-bg: rgba(255, 255, 255, 0.85);
+  --graph-glow: rgba(0, 0, 0, 0.035);
+}
+
+/* Fond : léger halo au centre, pour le graphe global comme le local */
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .view-content {
+  background-image: radial-gradient(circle at 50% 45%, var(--graph-glow) 0%, transparent 65%);
+}
+
+/* Panneau de réglages : carte arrondie et translucide */
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) .graph-controls {
+  background-color: var(--graph-control-bg);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.graph-controls .graph-control-section > .tree-item-self {
+  font-weight: 900; /* titres de sections (Filtres, Groupes…) en Montserrat Black */
+}

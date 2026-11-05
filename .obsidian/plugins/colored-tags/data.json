@@ -1,0 +1,29 @@
+{
+  "palette": {
+    "seed": 0,
+    "selected": "adaptive-soft",
+    "custom": "e12729-f37324-f8cc1b-72b043-007f4e"
+  },
+  "mixColors": true,
+  "transition": true,
+  "accessibility": {
+    "highTextContrast": false
+  },
+  "knownTags": {
+    "anglais": 1,
+    "concept": 2,
+    "cours": 3,
+    "exemple": 4,
+    "exercice": 5,
+    "formule": 6,
+    "hors-cours": 7,
+    "idex": 8,
+    "maths": 9,
+    "methode": 10,
+    "moc": 11,
+    "piege-qcm": 12,
+    "plan": 13
+  },
+  "tagColors": {},
+  "_version": 4
+}

@@ -1,0 +1,34 @@
+/* =====================================================================
+   Couleur des liens selon la propriété `type` de la note visée
+   (attributs ajoutés par le plugin Supercharged Links)
+     concept            → couleur de lien normale
+     methode            → vert
+     cours              → orange
+     exercice           → violet
+     moc, plan          → cyan, en Black
+   Les couleurs viennent du thème (--color-*) : elles suivent Blue Topaz
+   en clair comme en sombre.
+   ===================================================================== */
+
+[data-link-type="methode"],
+[data-link-type="methode"] * {
+  color: var(--color-green);
+}
+
+[data-link-type="cours"],
+[data-link-type="cours"] * {
+  color: var(--color-orange);
+}
+
+[data-link-type="exercice"],
+[data-link-type="exercice"] * {
+  color: var(--color-purple);
+}
+
+[data-link-type="moc"],
+[data-link-type="moc"] *,
+[data-link-type="plan"],
+[data-link-type="plan"] * {
+  color: var(--color-cyan);
+  font-weight: 900;
+}
