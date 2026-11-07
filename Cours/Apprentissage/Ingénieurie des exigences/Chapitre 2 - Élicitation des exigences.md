@@ -15,7 +15,7 @@ Fil conducteur : avant d'écrire des exigences, il faut savoir **qui** interroge
 > [!summary] L'essentiel en 1 minute
 > 1. **Éliciter** = collecter, expliciter, préciser les exigences. C'est la **1re étape** du développement des exigences.
 > 2. **Partie prenante** = affectée par le résultat **ou** responsable du résultat. Côté client **et** côté fournisseur. Client ≠ utilisateur.
-> 3. Le client s'exprime via le **contrat** et la **vision** (objectifs de haut niveau, rendus **SMART**).
+> 3. Le client s'exprime via le **contrat** et la **vision** (objectifs [[Objectif de haut niveau|de haut niveau]], rendus **SMART**).
 > 4. **10 techniques** en 4 familles : **demander, réunir, s'immerger, réutiliser l'existant**. On les combine.
 > 5. **Fonctionnelle** = ce que FAIT le système. **Non fonctionnelle** = COMMENT il le fait (ISO 25010).
 > 6. Une exigence écrite contient toujours **acteur + action + objectif**.
@@ -120,7 +120,7 @@ Fil conducteur : avant d'écrire des exigences, il faut savoir **qui** interroge
 
 > [!warning] Pièges de QCM fréquents
 > - Les parties prenantes s'identifient côté **client ET fournisseur** (pas « d'abord » l'un des deux). Partie prenante n'est **pas** synonyme de client.
-> - La vision = **objectifs de haut niveau**, pas le choix d'une technologie.
+> - La vision = **objectifs [[Objectif de haut niveau|de haut niveau]]**, pas le choix d'une technologie.
 > - Une exigence fonctionnelle dit **ce que le système fait**, pas « de quelles fonctions il est composé » ni « comment il fonctionne ».
 > - « Détailler les exigences de haut niveau » est une activité de l'**élicitation** ; la traçabilité relève de la **gestion** des exigences.
 

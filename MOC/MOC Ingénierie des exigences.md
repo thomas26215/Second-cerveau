@@ -79,6 +79,7 @@ Examen : **mercredi 27 janvier 2027**
 | [[Client]] | La principale partie prenante |
 | [[Contrat client]] | Les 7 éléments du contrat |
 | [[Vision du projet]] | Objectifs de haut niveau |
+| [[Objectif de haut niveau]] | Le pourquoi global du projet, sans technique (hors cours) |
 | [[SMART]] | Critères d'un objectif métier |
 | [[Identification des parties prenantes]] | Procédure en 7 étapes |
 | [[Questions pour identifier les parties prenantes]] | Les 14 questions en 4 thèmes |

@@ -8,7 +8,7 @@ resume: Objectifs de haut niveau
 liens: ["[[SMART]]", "[[Client]]", "[[Analyse métier]]"]
 tags: [idex, concept]
 ---
-🎯 La **vision** définit les **objectifs de haut niveau** du projet. Elle doit :
+🎯 La **vision** définit les **objectifs [[Objectif de haut niveau|de haut niveau]]** du projet. Elle doit :
 
 - définir les **clients, les marchés et les concurrents** ;
 - définir les **objectifs** à atteindre ;
