@@ -8,6 +8,7 @@ aliases: [MOC IDEX, IDEX]
 
 Cours : [[Chapitre 1 - Introduction à l'ingénieurie des exigences]] · [[Chapitre 2 - Élicitation des exigences]]
 Exercices : [[Fiche 1]] · [[Devoir 1 - Prélèvement à la source]]
+Révision : [[Réussir une étude de cas d'exigences]]
 Examen : **mercredi 27 janvier 2027**
 
 ## Concept d'exigence
