@@ -84,7 +84,7 @@ Je dois non seulement écrire du code, mais aussi **observer le comportement du 
 
 Je termine cette première session avec une première version fonctionnelle et surtout beaucoup de questions pour la suite.
 
-> 	**À suivre : réussir à faire fonctionner cette première approche et découvrir ce que la prochaine ligue va réellement me demander.**
+> **À suivre : réussir à faire fonctionner cette première approche et découvrir ce que la prochaine ligue va réellement me demander.**
 
 
 ## Jour 2 — Détruire, puis construire
