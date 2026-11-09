@@ -19,6 +19,7 @@ Point d'entrée du second cerveau.
 | MOC | Contenu |
 | --- | --- |
 | [[MOC Ingénierie des exigences]] | IDEX, 2 chapitres, examen le 27 janvier 2027 |
+| [[MOC Évaluation de programmes]] | Calculabilité et complexité : machines de Turing, indécidabilité, P vs NP |
 | [[MOC Mathématiques]] | Arithmétique, algèbre, géométrie |
 | [[MOC Anglais]] | Grammaire, vocabulaire, expression |
 
@@ -29,7 +30,7 @@ Point d'entrée du second cerveau.
 | Propriété | Valeurs |
 | --- | --- |
 | `type` | concept, methode, cours, exercice, plan, moc |
-| `matiere` | Ingénierie des exigences, Mathématiques, Anglais |
+| `matiere` | Ingénierie des exigences, Évaluation de programmes, Mathématiques, Anglais |
 | `theme` | regroupement dans la matière (ex. Qualité des exigences, Algèbre) |
 | `chapitre` | numéro(s) de chapitre |
 | `cours` | lien(s) vers le cours d'origine |
