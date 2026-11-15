@@ -4,5 +4,6 @@
     "polices-montserrat",
     "liens-par-type",
     "graphe"
-  ]
+  ],
+  "showRibbon": true
 }
