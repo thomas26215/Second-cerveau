@@ -104,3 +104,124 @@ Pendant la propagation, on regarde quand même les voisins déjà coloriés du s
 # Exercice 3
 
 ## Question 1
+- **Variables** : Les valeurs à déterminer sont les nombres de paquets de chaque type. On pose donc $x_1$ le nombre de paquets offensifs et $x_2$ le nombre de paquets défensifs.
+- **Objectif** : On veut maximiser le nombre total de paquets : $z=x_1+x_2$
+- **Contraintes** :
+	- **Terrains** : Un paquet offensif en utilise 7 et un paquet défensif en utilise 9, avec 63 cartes disponibles : $7x_1+9x_2\le 63$
+	- **Sorts offensifs** : Un paquet offensif en utilise 9 et un paquet défensif en utilise 5, avec 45 cartes disponibles : $9x_1+5x_2\le 45$
+	- **Sorts de défense** : Un paquet offensif en utilise 3 et un paquet défensif en utilise 6, avec 30 cartes disponibles : $3x_1+6x_2\le 30$
+	- **Diversité** : Les deux amis veulent au moins un paquet de chaque type : $x_1\ge 1$ et $x_2\ge 1$
+
+Comme on ne peut pas créer une fraction de paquet, $x_1$ et $x_2$ sont des entiers.
+
+**Forme canonique** : On multiplie par $-1$ les contraintes en $\ge$ pour obtenir des $\le$ :
+$$\begin{cases}
+\text{maximiser} & x_1+x_2\\
+\text{avec les contraintes} & 7x_1+9x_2\le 63\\
+& 9x_1+5x_2\le 45\\
+& 3x_1+6x_2\le 30\\
+& -x_1\le -1\\
+& -x_2\le -1\\
+& x_1,x_2\ge 0
+\end{cases}$$
+
+**Forme standard** : On ajoute les variables d'écart $x_3$, $x_4$, $x_5$, $x_6$ et $x_7$ :
+$$\begin{cases}
+z=x_1+x_2\\
+x_3=63-7x_1-9x_2\\
+x_4=45-9x_1-5x_2\\
+x_5=30-3x_1-6x_2\\
+x_6=-1+x_1\\
+x_7=-1+x_2\\
+x_1,x_2,x_3,x_4,x_5,x_6,x_7\ge 0
+\end{cases}$$
+
+## Question 2
+Le problème ne comporte que deux variables, il peut donc être résolu graphiquement. On pose $x_1=x$ et $x_2=y$, puis on trace les droites correspondant aux contraintes :
+- **Terrains** : $y=-\frac{7}{9}x+7$
+- **Sorts offensifs** : $y=-\frac{9}{5}x+9$
+- **Sorts de défense** : $y=-\frac{1}{2}x+5$
+- **Diversité** : $x=1$ et $y=1$
+
+![[Devoir 1 - Exercice 3 - méthode graphique.svg]]
+
+La droite des terrains passe au-dessus de toute la zone admissible : cette contrainte n'est jamais limitante, il y a toujours assez de terrains.
+
+Les solutions du problème sont contenues dans le polygone défini par les points $(1,1)$, $(\frac{40}{9},1)$, $(\frac{40}{13},\frac{45}{13})$ et $(1,\frac{9}{2})$ (zone hachurée sur la figure).
+
+La recherche de la solution optimale nous conduit à déplacer la droite $y=-x+b$ vers le haut. L'expression à maximiser a la plus grande valeur au niveau de l'intersection des droites des sorts offensifs et des sorts de défense. En remplaçant $x=10-2y$ dans $9x+5y=45$, on obtient $90-13y=45$, d'où :
+$$x=\frac{40}{13}\approx 3{,}08\qquad y=\frac{45}{13}\approx 3{,}46\qquad z=\frac{85}{13}\approx 6{,}54$$
+
+**Solution entière** : Les paquets étant en nombre entier, on a $z\le 6$. On cherche donc les points entiers de la droite $x_1+x_2=6$ qui respectent toutes les contraintes :
+
+| $(x_1,x_2)$ | Terrains $\le 63$ | Sorts offensifs $\le 45$ | Sorts de défense $\le 30$ | Admissible |
+| ----------- | ----------------- | ------------------------ | ------------------------- | ---------- |
+| $(1,5)$     | $52$              | $34$                     | $33$                      | Non        |
+| $(2,4)$     | $50$              | $38$                     | $30$                      | Oui        |
+| $(3,3)$     | $48$              | $42$                     | $27$                      | Oui        |
+| $(4,2)$     | $46$              | $46$                     | $24$                      | Non        |
+| $(5,1)$     | $44$              | $50$                     | $21$                      | Non        |
+
+Les deux amis peuvent donc créer au maximum **6 paquets** : 3 offensifs et 3 défensifs, ou 2 offensifs et 4 défensifs.
+
+## Question 3
+Dans la forme standard, la solution de base initiale donne $x_6=x_7=-1<0$ : elle n'est pas admissible et l'algorithme du simplexe ne peut pas démarrer. On effectue donc un changement de variable en posant $x_1=1+x'_1$ et $x_2=1+x'_2$ avec $x'_1,x'_2\ge 0$. En remplaçant, puis en simplifiant la contrainte des sorts de défense par 3, on obtient :
+$$\begin{cases}
+\text{maximiser} & x'_1+x'_2+2\\
+\text{avec les contraintes} & 7x'_1+9x'_2\le 47\\
+& 9x'_1+5x'_2\le 31\\
+& x'_1+2x'_2\le 7\\
+& x'_1,x'_2\ge 0
+\end{cases}$$
+
+Que nous passons sous forme standard :
+$$\begin{cases}
+z=2+x'_1+x'_2\\
+x_3=47-7x'_1-9x'_2\\
+x_4=31-9x'_1-5x'_2\\
+x_5=7-x'_1-2x'_2\\
+x'_1,x'_2,x_3,x_4,x_5\ge 0
+\end{cases}$$
+
+La solution de base est $(x'_1,x'_2,x_3,x_4,x_5)=(0,0,47,31,7)$ et la valeur de l'objectif est $z=2$.
+
+**Première itération** : Les variables hors-base $x'_1$ et $x'_2$ ont le même coefficient dans la fonction objectif, on choisit d'augmenter $x'_1$. Dans les contraintes nous avons :
+- $x'_1>\frac{47}{7}\approx 6{,}71\Rightarrow x_3<0$
+- $x'_1>\frac{31}{9}\approx 3{,}44\Rightarrow x_4<0$ : contrainte la plus stricte
+- $x'_1>7\Rightarrow x_5<0$
+
+On exprime donc $x'_1$ dans la deuxième équation :
+$$x'_1=\frac{31}{9}-\frac{5}{9}x'_2-\frac{1}{9}x_4$$
+
+En remplaçant $x'_1$, le programme se simplifie en :
+$$\begin{cases}
+z=\frac{49}{9}+\frac{4}{9}x'_2-\frac{1}{9}x_4\\
+x_3=\frac{206}{9}-\frac{46}{9}x'_2+\frac{7}{9}x_4\\
+x'_1=\frac{31}{9}-\frac{5}{9}x'_2-\frac{1}{9}x_4\\
+x_5=\frac{32}{9}-\frac{13}{9}x'_2+\frac{1}{9}x_4
+\end{cases}$$
+
+La solution de base est $(x'_1,x'_2,x_3,x_4,x_5)=(\frac{31}{9},0,\frac{206}{9},0,\frac{32}{9})$ et la valeur de l'objectif est $z=\frac{49}{9}$.
+
+**Deuxième itération** : C'est au tour de $x'_2$ d'entrer en base, car son coefficient dans $z$ est positif. Dans les contraintes nous avons :
+- $x'_2>\frac{206}{46}\approx 4{,}48\Rightarrow x_3<0$
+- $x'_2>\frac{31}{5}=6{,}2\Rightarrow x'_1<0$
+- $x'_2>\frac{32}{13}\approx 2{,}46\Rightarrow x_5<0$ : contrainte la plus stricte
+
+On exprime donc $x'_2$ dans la dernière équation :
+$$x'_2=\frac{32}{13}+\frac{1}{13}x_4-\frac{9}{13}x_5$$
+
+En remplaçant $x'_2$, le programme se simplifie en :
+$$\begin{cases}
+z=\frac{85}{13}-\frac{1}{13}x_4-\frac{4}{13}x_5\\
+x_3=\frac{134}{13}+\frac{5}{13}x_4+\frac{46}{13}x_5\\
+x'_1=\frac{27}{13}-\frac{2}{13}x_4+\frac{5}{13}x_5\\
+x'_2=\frac{32}{13}+\frac{1}{13}x_4-\frac{9}{13}x_5
+\end{cases}$$
+
+Il n'y a plus de variable à coefficient positif dans l'expression de $z$, nous sommes donc arrivés au bout de la maximisation avec $x'_1=\frac{27}{13}$ et $x'_2=\frac{32}{13}$. En revenant aux variables de départ :
+$$x_1=1+\frac{27}{13}=\frac{40}{13}\qquad x_2=1+\frac{32}{13}=\frac{45}{13}\qquad z=\frac{85}{13}$$
+
+Nous retrouvons bien les résultats de la solution graphique. De plus, $x_3=\frac{134}{13}>0$ : il reste des terrains, ce qui confirme que cette contrainte n'est pas limitante, alors que $x_4=x_5=0$ indique que tous les sorts offensifs et de défense sont utilisés.
+
+L'algorithme du simplexe ne garantit pas une solution entière. Comme à la question 2, on a $z\le 6$, et les solutions entières $(3,3)$ et $(2,4)$ atteignent cette valeur : les deux amis peuvent créer au maximum **6 paquets**.
