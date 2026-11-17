@@ -74,7 +74,6 @@ G <- Graphe
 debut
 	pour chaque sommet s de G:
 		couleurs[s] = NON_COLORIE
-
 	pour chaque sommet depart de G:
 		si couleurs[depart] == NON_COLORIE:
 			couleurs[depart] = ROUGE
@@ -97,3 +96,7 @@ debut
 fin
 ```
 
+Un graphe bicolore n'étant pas forcément connexe, nous sommes obligé de parcourir tous les sommets (*ligne 5*)
+Ensuite nous faisons propager la couleur grâce à une file. Nous enfilons le premier sommet (si non colorié, pour éviter de repasser par les noeuds déjà coloriés). Ensuite on défile le sommet et on enfile chaque nouveau noeud voisin colorié, on enfile pour continuer la propagation.
+Pendant la propagation, on regarde quand même les voisins du sommet dépilé (sans réempiler) pour vérifier si ce sommet s colorié n'est pas de la même couleur qu'un voisin. Si oui, alors on retourne faux car un arbre bicolore ne peut pas avoir de sommet voisin de même couleur
+A la fin, une fois tous les noeuds coloriés et qu'aucun noeud voisin n'est de même couleurs, on retourner vrai (le graphe est donc bicolore)
