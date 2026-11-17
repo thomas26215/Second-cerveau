@@ -70,7 +70,7 @@ Un graphe est bicolore s'il ne contient pas de cycle impair, par équivalence à
 
 ## Question 6
 ```pseudo
-isBicolore(g):
-debut:
-
+G <- Graphe
+debut
+	
 ```
