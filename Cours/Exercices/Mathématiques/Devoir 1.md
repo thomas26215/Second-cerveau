@@ -96,7 +96,11 @@ debut
 fin
 ```
 
-Un graphe bicolore n'étant pas forcément connexe, nous sommes obligé de parcourir tous les sommets (*ligne 5*)
-Ensuite nous faisons propager la couleur grâce à une file. Nous enfilons le premier sommet (si non colorié, pour éviter de repasser par les noeuds déjà coloriés). Ensuite on défile le sommet et on enfile chaque nouveau noeud voisin colorié, on enfile pour continuer la propagation.
-Pendant la propagation, on regarde quand même les voisins du sommet dépilé (sans réempiler) pour vérifier si ce sommet s colorié n'est pas de la même couleur qu'un voisin. Si oui, alors on retourne faux car un arbre bicolore ne peut pas avoir de sommet voisin de même couleur
-A la fin, une fois tous les noeuds coloriés et qu'aucun noeud voisin n'est de même couleurs, on retourner vrai (le graphe est donc bicolore)
+Un graphe bicolore n'étant pas forcément connexe, nous sommes obligés de parcourir tous les sommets (*ligne 5*).
+Ensuite, nous propageons la couleur grâce à une file. Nous enfilons le premier sommet (s'il n'est pas colorié, pour éviter de repasser par les noeuds déjà coloriés). On défile ensuite un sommet, on colorie chacun de ses voisins non coloriés de la couleur opposée, puis on les enfile pour continuer la propagation.
+Pendant la propagation, on regarde quand même les voisins déjà coloriés du sommet défilé (sans les réenfiler) pour vérifier que ce sommet $s$ n'a pas la même couleur que l'un de ses voisins. Si c'est le cas, on retourne FAUX, car un graphe bicolore ne peut pas avoir deux sommets voisins de même couleur. Cela s'explique par le fait qu'après avoir choisi la couleur du noeud de départ d'une composante connexe, la couleur de chaque sommet est imposée par l'alternance. Ainsi, un conflit indique qu'il y a un cycle impair, et le graphe n'est donc pas bicolore, comme vu à la question 3.
+À la fin, une fois tous les noeuds coloriés sans qu'aucun noeud n'ait un voisin de même couleur, on retourne VRAI : le graphe est donc bicolore.
+
+# Exercice 3
+
+## Question 1
