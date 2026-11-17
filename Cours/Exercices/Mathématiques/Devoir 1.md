@@ -66,7 +66,7 @@ $C_2=\{c, d\}$
 Ainsi, un graphe bicolore n'est pas forcément connexe
 
 ## Question 5
-Un graphe est bicolore s'il ne contient pas de cycle impair, par équivalence à la question 3. Par l'alternance de deux couleurs, cela conduit forcément à ce que les deux noeuds situés à l'extrémité soient de couleurs différents
+Un arbre est un graphe connexe sans cycle. Nous avons vu dans la question 3 qu'un graphe sans cycle impair est un graphe bicolore
 
 ## Question 6
 ```pseudo
