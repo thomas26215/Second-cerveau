@@ -72,5 +72,28 @@ Un graphe est bicolore s'il ne contient pas de cycle impair, par équivalence à
 ```pseudo
 G <- Graphe
 debut
-	
+	pour chaque sommet s de G:
+		couleurs[s] = NON_COLORIE
+
+	pour chaque sommet depart de G:
+		si couleurs[depart] == NON_COLORIE:
+			couleurs[depart] = ROUGE
+			F <- file vide
+			enfiler(F, depart)
+
+			tant que F n'est pas vide:
+				s <- defiler(F)
+				pour chaque voisin v de s:
+					si couleurs[v] == NON_COLORIE:
+						si couleurs[s] == ROUGE:
+							couleurs[v] = BLEU
+						sinon:
+							couleurs[v] = ROUGE
+						enfiler(F, v)
+					sinon si couleurs[v] == couleurs[s]:
+						retourner FAUX
+
+	retourner VRAI
+fin
 ```
+
