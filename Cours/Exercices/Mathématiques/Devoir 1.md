@@ -4,7 +4,7 @@
 Le graphe complémentaire de G est :
 
 ## Question 2
-Pour rappel une composante connexe d'un graphe est un sous-ensemble maximale de sommets où tous les points sont reliés entre eux pas au moins un chemin
+Pour rappel, une composante connexe d'un graphe est un sous-ensemble maximal de sommets où tous les sommets sont reliés entre eux par au moins un chemin.
 Nous pouvons identifier deux composantes connexes de G :
 $C_1=\{a,b,c,d\}$
 $C_2=\{e\}$
@@ -13,31 +13,31 @@ $C_2=\{e\}$
 Le graphe inverse de G' est :
 
 ## Question 4
-Les composantes connexes de G' sont :
+G' étant orienté, on ignore le sens des arcs pour déterminer ses composantes connexes. Les composantes connexes de G' sont :
 $C_1=\{a,b,c,d,e\}$
-$C_3=\{f,g,h\}$
+$C_2=\{f,g,h\}$
 
 ## Question 5
 Les composantes fortement connexes de G' sont :
-$C_1=\{a,c,e,d\}$ (Boucle $a -> c -> e -> d$)
+$C_1=\{a,c,e,d\}$ (Boucle $a \to c \to e \to d$)
 $C_2=\{d\}$
 $C_3=\{f,g,h\}$
 
 # Exercice 2
 ## Question 1
-On rappelle un graphe de couleurs est un graphe où chaque noeud est colorié d'une couleur, sans que deux noeuds voisins puissent être de même couleur. Un graphe bicolore rajoute une contrainte : le graphe ne peut pas avoir plus de deux couleurs
+On rappelle qu'un graphe colorié est un graphe où chaque nœud est colorié d'une couleur, sans que deux nœuds voisins puissent être de même couleur. Un graphe bicolore rajoute une contrainte : la coloration ne peut pas utiliser plus de deux couleurs.
 
 Sur le graphe $H_1$, nous pouvons colorier le graphe de la manière suivante :
 - **Couleur rouge** : a, d, e
 - **Couleur bleue** : b, c
 
-Chacun des noeuds possèdent bien une couleur, sans que deux noeuds voisins soient de même couleur, et le graphe contient un maximum de deux couleurs : bleue et rouge
+Chacun des nœuds possède bien une couleur, sans que deux nœuds voisins soient de même couleur, et la coloration utilise au maximum deux couleurs : bleue et rouge. Le graphe $H_1$ est donc bicolore.
 
 ## Question 2
-Le graphe $H_2$ n'est pas bicoloe. En effet, le triangle a, b, c oblige l'utilisation de 3 couleurs différentes
+Le graphe $H_2$ n'est pas bicolore. En effet, le triangle a, b, c oblige l'utilisation de 3 couleurs différentes : ses trois sommets sont voisins deux à deux.
 
-## Questions 3
-Pour qu'un graphe ne soit pas bicolore, il doit contenir au moins un cycle de longueur impaire.
+## Question 3
+Si un graphe contient un cycle de longueur impaire, alors il n'est pas bicolore.
 En effet, dans un graphe bicolore, les couleurs doivent obligatoirement alterner entre deux sommets voisins.
 
 Voici quelques exemples :
@@ -50,7 +50,7 @@ De manière générale, lorsqu'un cycle possède un nombre impair d'arêtes, l'a
 Ainsi, la présence d'un cycle impair est une condition suffisante pour qu'un graphe ne soit pas bicolore.
 
 ## Question 4
-Non un graphe bicolore n'est pas forcément connexe. Prenons le graphe suivant :
+Non, un graphe bicolore n'est pas forcément connexe. Prenons le graphe suivant :
 ```mermaid
 graph LR
 a --- b
@@ -59,52 +59,79 @@ c---d
 - **Bleu** : a, c
 - **Rouge** : b, d
 
-D'après la propriété, ce graphe est bien un graphe bicolore. Ce dernier n'est pas connexe, nous pouvons y voir deux composantes connexes :
+Les deux arêtes relient chacune un sommet bleu et un sommet rouge, et seules deux couleurs sont utilisées : ce graphe est donc bien bicolore. Pourtant, il n'est pas connexe, nous pouvons y voir deux composantes connexes :
 $C_1=\{a, b\}$
 $C_2=\{c, d\}$
 
-Ainsi, un graphe bicolore n'est pas forcément connexe
+Ainsi, un graphe bicolore n'est pas forcément connexe.
 
 ## Question 5
-Un arbre est un graphe connexe sans cycle. Nous avons vu dans la question 3 qu'un cycle paire ; Un arbre ne contenant aucun cycle, il ne contient donc pas de cycle impair. C'est cependant une condition suffisante et non nécessaire pour ne pas être bicolore.
-Nous alons donc procéder étape par étape :
-1. On choisit un sommet comme racine de cet arbre. Donnons lui la couleur rouge
-2. Nous colorions ensuite ses fils avec la couleur bleu, et nous procédons par itération en alternant : Niveau 2 = rouge, niveau 3 = bleu ...
-3. Un noeud relie seulement son enfant et son parent, donc deux niveaux qui se suivent. Les deux noeuds ont donc des couleurs différentes, 
-⇒ On a donc utilisé que deux couleurs, c'est donc un graphe bicolore
+Tout arbre est bicolore : il n'y a aucune condition.
+
+Un arbre est un graphe connexe sans cycle. Nous avons vu à la question 3 qu'un cycle impair empêche un graphe d'être bicolore. Un arbre ne contenant aucun cycle, il ne contient donc pas de cycle impair. Cependant, la question 3 ne fonctionne que dans un sens : l'absence de cycle impair ne prouve pas à elle seule que le graphe est bicolore. Il faut donc construire une coloration.
+
+Nous allons procéder étape par étape :
+1. On choisit un sommet comme racine de l'arbre, au niveau 0. Donnons-lui la couleur rouge.
+2. Ses enfants (niveau 1) sont coloriés en bleu, puis on alterne : niveau 2 en rouge, niveau 3 en bleu, etc.
+3. Dans un arbre, chaque arête relie un parent à son enfant, c'est-à-dire deux niveaux qui se suivent. Comme l'arbre ne contient pas de cycle, aucune arête ne relie deux sommets du même niveau. Les deux extrémités de chaque arête ont donc des couleurs différentes.
+
+Par exemple :
+```mermaid
+graph TD
+a --- b
+a --- c
+b --- d
+b --- e
+c --- f
+```
+- **Rouge** (niveaux 0 et 2) : a, d, e, f
+- **Bleu** (niveau 1) : b, c
+
+⇒ On n'a utilisé que deux couleurs et deux voisins n'ont jamais la même couleur : tout arbre est donc bicolore, sans condition.
 
 ## Question 6
 ```pseudo
-G <- Graphe
+fonction estBicolore(G : graphe) : booléen
+variables :
+	couleurs : tableau indexé par les sommets de G
+	F : file de sommets
 debut
-	pour chaque sommet s de G:
-		couleurs[s] = NON_COLORIE
-	pour chaque sommet depart de G:
-		si couleurs[depart] == NON_COLORIE:
-			couleurs[depart] = ROUGE
+	// Initialisation : aucun sommet n'est encore colorié
+	pour chaque sommet s de G :
+		couleurs[s] <- NON_COLORIE
+
+	// On parcourt tous les sommets, car le graphe peut ne pas être connexe
+	pour chaque sommet depart de G :
+		// Un sommet non colorié marque une nouvelle composante connexe
+		si couleurs[depart] = NON_COLORIE :
+			couleurs[depart] <- ROUGE
 			F <- file vide
 			enfiler(F, depart)
 
-			tant que F n'est pas vide:
+			// Parcours en largeur de la composante connexe
+			tant que F n'est pas vide :
 				s <- defiler(F)
-				pour chaque voisin v de s:
-					si couleurs[v] == NON_COLORIE:
-						si couleurs[s] == ROUGE:
-							couleurs[v] = BLEU
-						sinon:
-							couleurs[v] = ROUGE
+				pour chaque voisin v de s :
+					si couleurs[v] = NON_COLORIE :
+						// v prend la couleur opposée à celle de s
+						si couleurs[s] = ROUGE :
+							couleurs[v] <- BLEU
+						sinon :
+							couleurs[v] <- ROUGE
 						enfiler(F, v)
-					sinon si couleurs[v] == couleurs[s]:
+					sinon si couleurs[v] = couleurs[s] :
+						// Deux voisins de même couleur : conflit
 						retourner FAUX
 
+	// Aucun conflit : la coloration en deux couleurs est valide
 	retourner VRAI
 fin
 ```
 
-Un graphe bicolore n'étant pas forcément connexe, nous sommes obligés de parcourir tous les sommets (*ligne 5*).
-Ensuite, nous propageons la couleur grâce à une file. Nous enfilons le premier sommet (s'il n'est pas colorié, pour éviter de repasser par les noeuds déjà coloriés). On défile ensuite un sommet, on colorie chacun de ses voisins non coloriés de la couleur opposée, puis on les enfile pour continuer la propagation.
-Pendant la propagation, on regarde quand même les voisins déjà coloriés du sommet défilé (sans les réenfiler) pour vérifier que ce sommet $s$ n'a pas la même couleur que l'un de ses voisins. Si c'est le cas, on retourne FAUX, car un graphe bicolore ne peut pas avoir deux sommets voisins de même couleur. Cela s'explique par le fait qu'après avoir choisi la couleur du noeud de départ d'une composante connexe, la couleur de chaque sommet est imposée par l'alternance. Ainsi, un conflit indique qu'il y a un cycle impair, et le graphe n'est donc pas bicolore, comme vu à la question 3.
-À la fin, une fois tous les noeuds coloriés sans qu'aucun noeud n'ait un voisin de même couleur, on retourne VRAI : le graphe est donc bicolore.
+Un graphe bicolore n'étant pas forcément connexe, nous sommes obligés de parcourir tous les sommets (deuxième boucle `pour`).
+Ensuite, nous propageons la couleur grâce à une file. Nous enfilons le premier sommet (s'il n'est pas colorié, pour éviter de repasser par les nœuds déjà coloriés). On défile ensuite un sommet, on colorie chacun de ses voisins non coloriés de la couleur opposée, puis on les enfile pour continuer la propagation.
+Pendant la propagation, on regarde quand même les voisins déjà coloriés du sommet défilé (sans les réenfiler) pour vérifier que ce sommet $s$ n'a pas la même couleur que l'un de ses voisins. Si c'est le cas, on retourne FAUX, car un graphe bicolore ne peut pas avoir deux sommets voisins de même couleur. Cela s'explique par le fait qu'après avoir choisi la couleur du nœud de départ d'une composante connexe, la couleur de chaque sommet est imposée par l'alternance. Ainsi, un conflit indique qu'il y a un cycle impair, et le graphe n'est donc pas bicolore, comme vu à la question 3.
+À la fin, une fois tous les nœuds coloriés sans qu'aucun nœud n'ait un voisin de même couleur, on retourne VRAI : le graphe est donc bicolore.
 
 # Exercice 3
 
@@ -170,7 +197,7 @@ $$x=\frac{40}{13}\approx 3{,}08\qquad y=\frac{45}{13}\approx 3{,}46\qquad z=\fra
 Les deux amis peuvent donc créer au maximum **6 paquets** : 3 offensifs et 3 défensifs, ou 2 offensifs et 4 défensifs.
 
 ## Question 3
-Dans la forme standard, la solution de base initiale donne $x_6=x_7=-1<0$ : elle n'est pas admissible et l'algorithme du simplexe ne peut pas démarrer. On effectue donc un changement de variable en posant $x_1=1+x'_1$ et $x_2=1+x'_2$ avec $x'_1,x'_2\ge 0$. En remplaçant, puis en simplifiant la contrainte des sorts de défense par 3, on obtient :
+Dans la forme standard, la solution de base initiale donne $x_6=x_7=-1<0$ : elle n'est pas admissible et l'algorithme du simplexe ne peut pas démarrer. On effectue donc un changement de variable en posant $x_1=1+x'_1$ et $x_2=1+x'_2$ avec $x'_1,x'_2\ge 0$. En remplaçant, puis en simplifiant la contrainte des sorts de défense par 3 (la variable d'écart $x_5$ est alors celle de cette contrainte simplifiée), on obtient :
 $$\begin{cases}
 \text{maximiser} & x'_1+x'_2+2\\
 \text{avec les contraintes} & 7x'_1+9x'_2\le 47\\
@@ -233,5 +260,5 @@ L'algorithme du simplexe ne garantit pas une solution entière. Comme à la ques
 
 # Outils utilisés
 J'ai utilisé Obsidian pour la rédaction de ce document
-Latex a été utilisé pour la rédaction des formules mathématiques
-Excalidraw (Un plugin d'Osidian) a été utilisé pour réaliser les images (dessins)
+LaTeX a été utilisé pour la rédaction des formules mathématiques
+Excalidraw (un plugin d'Obsidian) a été utilisé pour réaliser les images (dessins)
