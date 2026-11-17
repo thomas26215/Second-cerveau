@@ -59,4 +59,18 @@ c---d
 - **Bleu** : a, c
 - **Rouge** : b, d
 
-D'après la propriété, ce graphe est bien un graphe bicolore. Ce dernier n'est pas connexe, nous pouvons y voir deux 
+D'après la propriété, ce graphe est bien un graphe bicolore. Ce dernier n'est pas connexe, nous pouvons y voir deux composantes connexes :
+$C_1=\{a, b\}$
+$C_2=\{c, d\}$
+
+Ainsi, un graphe bicolore n'est pas forcément connexe
+
+## Question 5
+Un graphe est bicolore s'il ne contient pas de cycle impair, par équivalence à la question 3. Par l'alternance de deux couleurs, cela conduit forcément à ce que les deux noeuds situés à l'extrémité soient de couleurs différents
+
+## Question 6
+```pseudo
+isBicolore(g):
+debut:
+
+```
