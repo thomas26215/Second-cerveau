@@ -37,7 +37,26 @@ Chacun des noeuds possèdent bien une couleur, sans que deux noeuds voisins soie
 Le graphe $H_2$ n'est pas bicoloe. En effet, le triangle a, b, c oblige l'utilisation de 3 couleurs différentes
 
 ## Questions 3
-Pour qu'un graphe ne soit pas bicolore, ce dernier doit comporter une boucle impaire. Voici quelques exemples :
-- Triangle : Bleu - Rouge - Bleu. Les deux extrémités contiennent la même couleur
-- Carré : Bleu - Rouge - Bleu - Rouge. Les deux extrémités ne contiennent pas la même couleur
-- Pentagone : Bleu - Rouge - Bleu - Rouge - Bleu.
+Pour qu'un graphe ne soit pas bicolore, il doit contenir au moins un cycle de longueur impaire.
+En effet, dans un graphe bicolore, les couleurs doivent obligatoirement alterner entre deux sommets voisins.
+
+Voici quelques exemples :
+- **Triangle (3 arêtes)** : Bleu - Rouge - Bleu. Le dernier sommet possède la même couleur que le sommet de départ. La coloration est donc impossible.
+- **Carré (4 arêtes)** : Bleu - Rouge - Bleu - Rouge. Le dernier sommet possède une couleur différente du sommet de départ. La coloration est possible.
+- **Pentagone (5 arêtes)** : Bleu - Rouge - Bleu - Rouge - Bleu. Le dernier sommet possède la même couleur que le sommet de départ. La coloration est donc impossible.
+
+De manière générale, lorsqu'un cycle possède un nombre impair d'arêtes, l'alternance des deux couleurs conduit nécessairement à ce que deux sommets voisins aient la même couleur.
+
+Ainsi, la présence d'un cycle impair est une condition suffisante pour qu'un graphe ne soit pas bicolore.
+
+## Question 4
+Non un graphe bicolore n'est pas forcément connexe. Prenons le graphe suivant :
+```mermaid
+graph LR
+a --- b
+c---d
+```
+- **Bleu** : a, c
+- **Rouge** : b, d
+
+D'après la propriété, ce graphe est bien un graphe bicolore. Ce dernier n'est pas connexe, nous pouvons y voir deux 
