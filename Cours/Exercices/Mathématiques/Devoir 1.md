@@ -143,7 +143,7 @@ Le problème ne comporte que deux variables, il peut donc être résolu graphiqu
 - **Sorts de défense** : $y=-\frac{1}{2}x+5$
 - **Diversité** : $x=1$ et $y=1$
 
-![[Devoir 1 - Exercice 3 - méthode graphique.svg]]
+![[Devoir 1 - Exercice 3 - méthode graphique.excalidraw]]
 
 La droite des terrains passe au-dessus de toute la zone admissible : cette contrainte n'est jamais limitante, il y a toujours assez de terrains.
 
@@ -225,3 +225,8 @@ $$x_1=1+\frac{27}{13}=\frac{40}{13}\qquad x_2=1+\frac{32}{13}=\frac{45}{13}\qqua
 Nous retrouvons bien les résultats de la solution graphique. De plus, $x_3=\frac{134}{13}>0$ : il reste des terrains, ce qui confirme que cette contrainte n'est pas limitante, alors que $x_4=x_5=0$ indique que tous les sorts offensifs et de défense sont utilisés.
 
 L'algorithme du simplexe ne garantit pas une solution entière. Comme à la question 2, on a $z\le 6$, et les solutions entières $(3,3)$ et $(2,4)$ atteignent cette valeur : les deux amis peuvent créer au maximum **6 paquets**.
+
+# Outils utilisés
+J'ai utilisé Obsidian pour la rédaction de ce document
+Latex a été utilisé pour la rédaction des formules mathématiques
+Excalidraw (Un plugin d'Osidian) a été utilisé pour réaliser les images (dessins)
