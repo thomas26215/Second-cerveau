@@ -8,6 +8,7 @@
 # Code des plugins (re-téléchargeable) — leurs réglages (data.json) restent versionnés
 .obsidian/plugins/*/main.js
 .obsidian/plugins/*/styles.css
+!.obsidian/plugins/fleches/main.js
 
 # Fichiers temporaires
 *.tmp.*

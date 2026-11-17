@@ -66,7 +66,12 @@ $C_2=\{c, d\}$
 Ainsi, un graphe bicolore n'est pas forcément connexe
 
 ## Question 5
-Un arbre est un graphe connexe sans cycle. Nous avons vu dans la question 3 qu'un graphe sans cycle impair est un graphe bicolore
+Un arbre est un graphe connexe sans cycle. Nous avons vu dans la question 3 qu'un cycle paire ; Un arbre ne contenant aucun cycle, il ne contient donc pas de cycle impair. C'est cependant une condition suffisante et non nécessaire pour ne pas être bicolore.
+Nous alons donc procéder étape par étape :
+1. On choisit un sommet comme racine de cet arbre. Donnons lui la couleur rouge
+2. Nous colorions ensuite ses fils avec la couleur bleu, et nous procédons par itération en alternant : Niveau 2 = rouge, niveau 3 = bleu ...
+3. Un noeud relie seulement son enfant et son parent, donc deux niveaux qui se suivent. Les deux noeuds ont donc des couleurs différentes, 
+⇒ On a donc utilisé que deux couleurs, c'est donc un graphe bicolore
 
 ## Question 6
 ```pseudo

@@ -1,0 +1,9 @@
+{
+	"id": "fleches",
+	"name": "Flèches",
+	"version": "1.0.0",
+	"minAppVersion": "1.0.0",
+	"description": "Transforme -> en →, => en ⇒, <-> en ↔ et <=> en ⇔ pendant la frappe (sauf dans le code et les maths).",
+	"author": "Thomas Venouil",
+	"isDesktopOnly": false
+}
