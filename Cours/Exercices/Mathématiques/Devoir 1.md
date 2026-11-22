@@ -2,6 +2,7 @@
 
 ## Question 1
 Le graphe complémentaire de G est :
+![[Drawing 2026-11-22 21.50.24.excalidraw]]
 
 ## Question 2
 Pour rappel, une composante connexe d'un graphe est un sous-ensemble maximal de sommets où tous les sommets sont reliés entre eux par au moins un chemin.
@@ -11,6 +12,7 @@ $C_2=\{e\}$
 
 ## Question 3
 Le graphe inverse de G' est :
+![[Drawing 2026-11-22 21.52.02.excalidraw]]
 
 ## Question 4
 G' étant orienté, on ignore le sens des arcs pour déterminer ses composantes connexes. Les composantes connexes de G' sont :
