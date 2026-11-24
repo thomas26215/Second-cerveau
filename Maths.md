@@ -6,8 +6,20 @@
 $$z=500x_1+300x_2+200x_3$$
 **Contraintes** : L'entreprise veut 10 sites : $x_1+x_2+x_3=10$
 Le développeur prend 12 heures pour réaliser le premier type de site, 16 heures pour le deuxième et 4 heures pour le 3e avec un temps total de 136 heures
-Le graphiste met 12 heures pour faire le premier site, 4 heures pour le deuxième type et 8 heures pour le troisième avec un total de 160 heures
+Le graphiste met 24 heures pour faire le premier site, 4 heures pour le deuxième type et 8 heures pour le troisième avec un total de 160 heures
 
 $$12x_1+16x_2+4x_3=136$$
-$$12x_1+4x_2+8x_3=160$$
+$$24x_1+4x_2+8x_3=160$$
 
+**Programme linéaire :**
+Maximiser : $500x_1+300x_2+200x_3$
+Avec les contraintes : $12x_1+16x_2+4x_3=136$
+					 $24x_1+4x_2+8x_3=160$
+					 $x_1+x_2+x_3=10$
+
+
+## Question 2
+Actuellement, nous avons un problème à trois variables. Impossible donc à résoudre graphiques. Cependant, grâce à la première contrainte, nous pouvons réduire ce problème à deux variables en exprimant $x_3$ grâce à $x_1$ et $x_2$ :
+$$x_1+x_2+x_3=10 \leftrightarrow x_3=10-x_1-x_2$$
+Ainsi, pouvons réécrire la fonction objectif :
+$$z=500x_1+300x_2+200(10-x_1-x_2) = 300x_1+100x_2=2000$$
