@@ -23,3 +23,21 @@ Actuellement, nous avons un problème à trois variables. Impossible donc à ré
 $$x_1+x_2+x_3=10 \leftrightarrow x_3=10-x_1-x_2$$
 Ainsi, pouvons réécrire la fonction objectif :
 $$z=500x_1+300x_2+200(10-x_1-x_2) = 300x_1+100x_2=2000$$
+De même pour les contraintes :
+......
+
+En simplifiant les résultats :
+......
+
+Résolution graphique :
+.....
+
+
+## Question 3
+**Tour 1** :
+1. **Lire la solution :** Les variables hors-base sont $x_1$ et $x_2$. On les met à 0, ce qui donne $e_1=24, e_2=20$ et $z=20$
+2. **Variable entrante :** Dans z, les coefficients sont +3 pour $x_1$ et +1 pour $x_2$. Les plus grand est celui de $x_1$, donc $x_1$ entre
+3. **Variable sortante :** On augmente $x_1$, $x_2$ restant à 0 :
+	1. Pour que $e_1=24-2x_1$, il faut $x_1\leq12$
+	2. Pour que $e_2=20-4x_1$, il faut $x_1\leq5$
+La deuxime ligne bloque en premier, donc on sort $e_2$
