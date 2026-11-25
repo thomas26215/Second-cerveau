@@ -165,7 +165,7 @@ Le fond du problème : la story est irréaliste, car le commerçant ne peut pas 
 
 Critères d'acceptation : réponse en moins de 2 minutes ; réponse parmi « accepté », « refusé », « étude complémentaire nécessaire » ; le commerçant ne voit pas les données financières détaillées du client.
 
-## 7 bis. Les risques : ce que dit le cours (utile pour le Devoir 1)
+## 7 bis. Les risques : ce que dit le cours (utile pour le Devoir 1)x&
 
 ![[Risque projet et risque produit]]
 
