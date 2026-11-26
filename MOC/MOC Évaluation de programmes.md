@@ -8,7 +8,7 @@ aliases: [MOC Calculabilité, MOC Complexité, Calculabilité et complexité]
 
 Cours : [[Avant-propos - Évaluation de programmes]] · [[Chapitre 1 - Introduction à l'évaluation de programmes]] · [[Chapitre 2 - Les machines de Turing]] · [[Chapitre 3 - Décidabilité et indécidabilité]] · [[Chapitre 4 - Classes de complexité]] · [[Chapitre 5 - P vs NP]]
 Exercices et quiz : [[Quiz du chapitre 1]] · [[Quiz du chapitre 2]] · [[Quiz du chapitre 3]] · [[Exercices du chapitre 3]] · [[Exercices du chapitre 4]] · [[Quiz du chapitre 4]] · [[Quiz final]] · [[Exercices du chapitre 5]]
-Fiches TD : [[Fiche 1 - Récursivité et Master Theorem (TD 5)|Fiche 1 (TD 5)]] · [[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)|Fiche 2 (TD 6)]] · [[Fiche 3 - P, NP et NP-complétude (TD 7)|Fiche 3 (TD 7)]] · [[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)|Fiche 4 (TD 8)]] · [[Fiche 5 - Maths complémentaires (TD 5 à 8)|Fiche 5 (TD 5 à 8)]]
+Fiches TD : [[Fiche 6 - Algorithmes et complexité (TD 4)|Fiche 6 (TD 4)]] · [[Fiche 1 - Récursivité et Master Theorem (TD 5)|Fiche 1 (TD 5)]] · [[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)|Fiche 2 (TD 6)]] · [[Fiche 3 - P, NP et NP-complétude (TD 7)|Fiche 3 (TD 7)]] · [[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)|Fiche 4 (TD 8)]] · [[Fiche 5 - Maths complémentaires (TD 5 à 8)|Fiche 5 (TD 5 à 8)]]
 
 ## Problèmes et algorithmes
 | Note | En une ligne |
@@ -163,6 +163,33 @@ Fiches TD : [[Fiche 1 - Récursivité et Master Theorem (TD 5)|Fiche 1 (TD 5)]] 
 | [[Coloration de graphe]] | Colorier avec k couleurs sans que deux sommets adjacents soient identiques |
 | [[Problème de la clique]] | k sommets tous connectés deux à deux |
 | [[Problème de l'ensemble indépendant]] | k sommets sans arête entre eux ; NP-complet par réduction depuis la clique |
+
+## Fiche 6 : Algorithmes et complexité (TD 4)
+[[Fiche 6 - Algorithmes et complexité (TD 4)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Vocabulaire des ordres de grandeur]] | Complexité, opération élémentaire, notation O, constante cachée, superpolynomial, pire cas |
+| [[Hiérarchie des complexités]] | 1 < log n < n < n log n < n² < n³ < 2ⁿ < n! < nⁿ, avec les valeurs pour n = 20 et la formule de Stirling |
+| [[Règles de calcul sur les puissances et les logs]] | (a^b)^c, a^b × a^c, 2^10 ≈ 10^3, log comme nombre de divisions, log(aⁿ) = n log a, nombre de chiffres, valeurs de log₂ |
+| [[Règles de calcul sur la notation O]] | Les constantes disparaissent, on garde le terme dominant ; la base d'une exponentielle compte, celle d'un log non |
+| [[Gain d'un processeur plus rapide]] | Avec un processeur 100 fois plus rapide : taille ×100 en O(n), ×10 en O(n²), seulement +6,64 en O(2ⁿ) |
+| [[Sommes usuelles]] | 1 + 2 + … + n = n(n+1)/2, somme des carrés n(n+1)(2n+1)/6, triple boucle n(n+1)(n+2)/6 |
+| [[Pire cas et cas favorables]] | Un pire cas exponentiel n'empêche pas certaines entrées d'être rapides : simplexe, tri rapide, backtracking |
+| [[Comparer deux ordres de grandeur]] | Écrire dans la même base, approcher avec 2^10 ≈ 10^3, comparer les exposants ou le rapport, conclure |
+| [[Prouver ou réfuter f = O(g)]] | Écrire la définition, diviser par g, regarder si f/g reste borné : une constante C prouve, une limite infinie réfute |
+| [[Calculer le gain d'un processeur plus rapide]] | Écrire f(M') = 100 · f(M), remplacer f, isoler M', interpréter le gain |
+| [[Compter les opérations de boucles imbriquées]] | Écrire une somme par boucle, calculer de l'intérieur vers l'extérieur, utiliser les sommes usuelles, garder le terme dominant |
+| [[Choisir entre plusieurs algorithmes]] | Calculer les coûts pour la taille donnée, chercher les points de croisement, choisir par plage de n |
+| [[Comparer 10¹⁰⁰ et 100¹⁰]] | 100¹⁰ = (10²)¹⁰ = 10²⁰, bien plus petit que 10¹⁰⁰ (un googol) |
+| [[n⁵ contre 2ⁿ pour n = 50]] | 50⁵ ≈ 3 × 10⁸ et 2⁵⁰ ≈ 10¹⁵ : n⁵ est négligeable devant 2ⁿ dès n = 50 |
+| [[3ⁿ n'est pas un O(2ⁿ)]] | Le rapport 3ⁿ/2ⁿ = (3/2)ⁿ tend vers l'infini : aucune constante C ne le borne |
+| [[log 3ⁿ est un O(log 2ⁿ)]] | log 3ⁿ = n log 3 et log 2ⁿ = n log 2 : le rapport vaut la constante log 3 / log 2 ≈ 1,585 |
+| [[n³ n'est pas un O(n²)]] | Par l'absurde : n³ ≤ C × n² donnerait n ≤ C pour tout n assez grand, faux pour n = C + 1 |
+| [[Choisir entre 2n², 10n et 40 log₂ n]] | 10n gagne pour n = 10, 40 log₂ n pour n = 1000 ; croisements en n = 5 et n = 16 |
+| [[Compter les décompositions en pièces de 1, 2 et 5]] | Compter les (i, j, k) avec i + 2j + 5k = n : trois boucles en O(n³), deux en O(n²), une en O(n) |
+| [[Triple boucle imbriquée]] | pour i de 1 à n, j de 1 à i, k de 1 à j : n(n+1)(n+2)/6 opérations, donc O(n³) |
+| [[Pièges des ordres de grandeur]] | Base de l'exponentielle, base du log, constantes sur les petits n, O borne supérieure, pire cas, log₂ contre log₁₀ |
 
 ## Fiche 1 : Récursivité et Master Theorem (TD 5)
 [[Fiche 1 - Récursivité et Master Theorem (TD 5)]]

@@ -5,11 +5,11 @@ titre: "Maths complémentaires : dénombrement, logique, ensembles, graphes"
 td: "5 à 8"
 moc: "[[MOC Évaluation de programmes]]"
 resume: "Formules pour compter, symboles de logique et d'ensembles, vocabulaire des graphes, preuves par contraposée et par l'absurde"
-liens: ["[[Règles de comptage]]", "[[Calcul propositionnel]]", "[[Fiche 1 - Récursivité et Master Theorem (TD 5)]]", "[[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)]]", "[[Fiche 3 - P, NP et NP-complétude (TD 7)]]", "[[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)]]"]
+liens: ["[[Fiche 6 - Algorithmes et complexité (TD 4)]]", "[[Règles de comptage]]", "[[Calcul propositionnel]]", "[[Fiche 1 - Récursivité et Master Theorem (TD 5)]]", "[[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)]]", "[[Fiche 3 - P, NP et NP-complétude (TD 7)]]", "[[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)]]"]
 tags: [evalprog, fiche, revision]
 ---
 > [!summary] L'essentiel
-> Les TD 5 à 8 utilisent, en plus des règles du TD 4, des formules pour compter les possibilités, des symboles de logique et d'ensembles, et le vocabulaire des graphes. Cette fiche complète la fiche des règles de calcul du TD 4.
+> Les TD 5 à 8 utilisent, en plus des règles du TD 4, des formules pour compter les possibilités, des symboles de logique et d'ensembles, et le vocabulaire des graphes. Cette fiche complète la [[Fiche 6 - Algorithmes et complexité (TD 4)|fiche des règles de calcul du TD 4]].
 
 ## Définitions
 
