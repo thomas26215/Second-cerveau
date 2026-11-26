@@ -8,7 +8,7 @@ aliases: [MOC Calculabilité, MOC Complexité, Calculabilité et complexité]
 
 Cours : [[Avant-propos - Évaluation de programmes]] · [[Chapitre 1 - Introduction à l'évaluation de programmes]] · [[Chapitre 2 - Les machines de Turing]] · [[Chapitre 3 - Décidabilité et indécidabilité]] · [[Chapitre 4 - Classes de complexité]] · [[Chapitre 5 - P vs NP]]
 Exercices et quiz : [[Quiz du chapitre 1]] · [[Quiz du chapitre 2]] · [[Quiz du chapitre 3]] · [[Exercices du chapitre 3]] · [[Exercices du chapitre 4]] · [[Quiz du chapitre 4]] · [[Quiz final]] · [[Exercices du chapitre 5]]
-Fiches TD : [[Fiche 1 - Récursivité et Master Theorem (TD 5).pdf|Fiche 1 (TD 5)]] · [[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6).pdf|Fiche 2 (TD 6)]] · [[Fiche 3 - P, NP et NP-complétude (TD 7).pdf|Fiche 3 (TD 7)]] · [[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8).pdf|Fiche 4 (TD 8)]] · [[Fiche 5 - Maths complémentaires, dénombrement, logique, ensembles, graphes (TD 5 à 8).pdf|Fiche 5 (TD 5 à 8)]]
+Fiches TD : [[Fiche 1 - Récursivité et Master Theorem (TD 5)|Fiche 1 (TD 5)]] · [[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)|Fiche 2 (TD 6)]] · [[Fiche 3 - P, NP et NP-complétude (TD 7)|Fiche 3 (TD 7)]] · [[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)|Fiche 4 (TD 8)]] · [[Fiche 5 - Maths complémentaires (TD 5 à 8)|Fiche 5 (TD 5 à 8)]]
 
 ## Problèmes et algorithmes
 | Note | En une ligne |
@@ -163,6 +163,108 @@ Fiches TD : [[Fiche 1 - Récursivité et Master Theorem (TD 5).pdf|Fiche 1 (TD 5
 | [[Coloration de graphe]] | Colorier avec k couleurs sans que deux sommets adjacents soient identiques |
 | [[Problème de la clique]] | k sommets tous connectés deux à deux |
 | [[Problème de l'ensemble indépendant]] | k sommets sans arête entre eux ; NP-complet par réduction depuis la clique |
+
+## Fiche 1 : Récursivité et Master Theorem (TD 5)
+[[Fiche 1 - Récursivité et Master Theorem (TD 5)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Vocabulaire de la récursivité]] | Fonction récursive, cas de base, récurrence, diviser pour régner, mémoïsation, version itérative, Θ |
+| [[Récurrence de type diviser pour régner]] | T(n) = a·T(n/b) + f(n) : a appels, sous-problèmes de taille n/b, f(n) de travail hors appels |
+| [[Master Theorem]] | On compare f(n) à n^(log_b a) : plus petit donne n^(log_b a), même ordre donne n^(log_b a) × log n |
+| [[Récurrences classiques]] | Les six récurrences à reconnaître : n, log n, Θ(n), n log n, 2^n − 1, φ^n |
+| [[Complexité de la puissance, de Hanoï et de Fibonacci]] | puissance1 O(n), puissance2 O(log n), puissance3 Θ(n) ; Hanoï 2^n − 1 ; Fibonacci naïf Θ(φ^n), itératif O(n) |
+| [[Analyser un algorithme récursif]] | Écrire la récurrence, reconnaître la forme, résoudre (Master Theorem ou déroulage), vérifier, conclure |
+| [[Complexité de l'exponentiation rapide]] | M(n) = M(n/2) + 1, cas 2 du Master Theorem : O(log n) |
+| [[Complexité de puissance3]] | Deux appels sur n/2 au lieu d'un : M(n) = 2M(n/2) + 1, cas 1 du Master Theorem, Θ(n) |
+| [[Complexité des tours de Hanoï]] | T(n) = 2T(n−1) + 1 se déroule en 2^n − 1 : exponentiel |
+| [[Complexité de Fibonacci naïf]] | A(n) = A(n−1) + A(n−2) + 1 appels : Θ(φ^n), exponentiel |
+| [[Pièges de la récursivité]] | Master Theorem inapplicable à n−1, appels dupliqués, recalculs, appel de départ, log_b 1 = 0, O contre Θ |
+
+## Fiche 2 : Décidabilité : diagonalisation, réductions et Rice (TD 6)
+[[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Vocabulaire de la décidabilité]] | Décidable, semi-décidable, co-RE, complémentaire, Ld, Lacc, L_HALT, réduction, propriété sémantique, syntaxique, non triviale |
+| [[Relations entre R, RE et co-RE]] | R ⊂ RE, R ⊂ co-RE, R = RE ∩ co-RE ; complémentaire d'un décidable ; la plupart des langages ne sont reconnus par aucune machine |
+| [[Classement des langages usuels en R, RE et co-RE]] | L_HALT et Lacc dans RE pas R, leurs complémentaires et Ld dans co-RE pas RE, aⁿbⁿ et propriétés syntaxiques dans R |
+| [[Conséquences d'une réduction many-one]] | Si A ≤m B et B décidable alors A décidable ; contraposée : A indécidable donne B indécidable ; transitivité par g ∘ f |
+| [[Théorème de Rice en bref]] | Toute question non triviale sur ce que fait une machine est indécidable ; celles sur son code peuvent être décidables |
+| [[Montrer qu'un langage n'est pas RE]] | Diagonalisation : supposer qu'une machine Mk reconnaît L, demander si ⟨Mk⟩ ∈ L(Mk), contradiction dans les deux cas |
+| [[Montrer qu'un problème est indécidable par réduction]] | Partir d'un indécidable connu A, construire f, prouver les deux sens, conclure A ≤m B donc B indécidable |
+| [[Appliquer le théorème de Rice]] | Identifier P, vérifier qu'elle est sémantique, trouver un langage RE qui l'a et un qui ne l'a pas, conclure |
+| [[Classer un langage dans R, RE ou co-RE]] | Le langage est-il RE ? son complémentaire ? les deux donnent R, un seul RE \ R ou co-RE \ R ; justifier la non-décidabilité |
+| [[Le langage diagonal n'est pas RE]] | Si Mk reconnaissait Ld, ⟨Mk⟩ serait à la fois dans L(Mk) et hors de L(Mk) |
+| [[Réduction de l'acceptation à l'arrêt]] | Lacc ≤m L_HALT : M′ simule M, s'arrête si M accepte et boucle si M rejette, donc L_HALT est indécidable |
+| [[Exemples d'application du théorème de Rice]] | L(M) = ∅ et L(M) fini sont indécidables par Rice ; M a 101 états est syntaxique et décidable |
+| [[Classe du complémentaire de l'arrêt]] | Le complémentaire de L_HALT n'est pas RE mais L_HALT l'est : il est dans co-RE \ R |
+| [[Pièges de la décidabilité]] | Sens de la réduction, Rice ne vaut que pour le sémantique, prouver non triviale, RE n'est pas décidable, deux sens |
+
+## Fiche 3 : P, NP et NP-complétude (TD 7)
+[[Fiche 3 - P, NP et NP-complétude (TD 7)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Vocabulaire de P et NP]] | Problème de décision, P, NP, certificat, réduction polynomiale, NP-difficile, NP-complet |
+| [[Problèmes de graphes classiques]] | CLIQUE, ENSEMBLE STABLE, COUVERTURE DE SOMMETS, 3-COLORATION et CONNEXITÉ sur un graphe G = (V, E) |
+| [[Graphe complémentaire]] | Mêmes sommets ; deux sommets y sont reliés si et seulement s'ils ne le sont pas dans G |
+| [[Relations entre P, NP et les problèmes NP-complets]] | P ⊆ NP ; P = NP est ouvert ; un seul NP-complet dans P suffirait pour P = NP |
+| [[Conséquences d'une réduction polynomiale]] | Si A ≤p B : B ∈ P donne A ∈ P, A ∉ P donne B ∉ P, A NP-difficile donne B NP-difficile ; transitivité |
+| [[Classement des problèmes de graphes et de SAT]] | Cook-Levin, chaîne CLIQUE ≤p STABLE ≤p COUVERTURE ; CONNEXITÉ dans P, les autres NP-complets |
+| [[Mur exponentiel de l'ensemble stable]] | Algorithme naïf en O(2^n) : un processeur 1 000 fois plus rapide ne fait gagner qu'environ 10 sommets |
+| [[Montrer qu'un problème est dans NP]] | Décrire le certificat, vérifier sa taille, décrire la vérification, donner sa complexité polynomiale, conclure |
+| [[Construire une réduction polynomiale]] | Partir d'une instance de A, construire une instance de B, prouver l'équivalence, prouver que c'est polynomial, conclure |
+| [[Prouver qu'un problème est NP-complet en 5 étapes]] | L dans NP, choisir un NP-complet connu, le réduire vers L, transitivité, conclure NP-complet |
+| [[Certificats de l'ensemble stable, de la clique, de SAT et de la 3-coloration]] | Un sous-ensemble, une affectation ou une coloration de taille O(n), vérifiés en temps polynomial |
+| [[Réduction de la clique à l'ensemble stable]] | CLIQUE ≤p ENSEMBLE STABLE : même k sur le graphe complémentaire, construit en O(n²) |
+| [[Réduction de l'ensemble stable à la couverture de sommets]] | ENSEMBLE STABLE ≤p COUVERTURE DE SOMMETS : même graphe avec n − k, car V \\ S couvre toutes les arêtes |
+| [[NP-complétude de la 3-coloration]] | 3-COLORATION est dans NP et 3-SAT s'y réduit (admis), donc elle est NP-complète |
+| [[Pièges de P et NP]] | NP n'est pas non polynomial, sens de la réduction, deux conditions pour NP-complet, certificat du oui, pire cas, réduction polynomiale |
+
+## Fiche 4 : Problèmes NP-complets classiques et stratégies (TD 8)
+[[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Vocabulaire des problèmes NP-complets classiques]] | Littéral, clause, FNC, SAT, k-SAT, TSP, version décisionnelle, sac à dos, k-coloration, biparti, χ(G), pseudo-polynomial, approximation, heuristique, FPT |
+| [[Frontière entre 2 et 3]] | 1-SAT, 2-SAT et 2-COLORATION sont dans P ; 3-SAT, 3-COLORATION, TSP et sac à dos sont NP-complets ; χ(G) est NP-difficile |
+| [[Graphe 2-coloriable]] | 2-coloriable ⇔ biparti ⇔ aucun cycle de longueur impaire |
+| [[Nombre de candidats du TSP et du sac à dos]] | (n − 1)!/2 tours pour le TSP, 2^n sous-ensembles pour le sac à dos |
+| [[Complexité pseudo-polynomiale]] | W s'écrit avec b ≈ log₂ W bits, donc O(nW) = O(n × 2^b) est exponentiel en la taille de l'entrée |
+| [[Quatre stratégies face à un problème NP-difficile]] | Exact avec élagage, approximation, heuristiques, complexité paramétrée : principe et garantie |
+| [[Résoudre une petite instance par énumération]] | Compter les possibilités, les lister, calculer chacune, éliminer celles hors contrainte, garder la meilleure |
+| [[Évaluer une formule SAT]] | Choisir une affectation, remplacer les littéraux, évaluer chaque clause puis la formule, sinon changer d'affectation |
+| [[Montrer qu'un problème est dans NP]] | Décrire le certificat, vérifier sa taille, décrire la vérification, donner sa complexité polynomiale, conclure |
+| [[Heuristique du plus proche voisin]] | Aller toujours à la ville non visitée la plus proche, revenir au départ, comparer avec l'optimum |
+| [[TSP à 4 villes par énumération]] | 3 tours possibles ; le meilleur est A → B → D → C → A, de coût 80 |
+| [[Sac à dos à 4 objets par énumération]] | 16 sous-ensembles, 6 trop lourds ; le meilleur est {2, 4}, valeur 90 pour un poids de 7 |
+| [[Évaluation d'une formule 3-SAT]] | Avec tout à vrai, les trois clauses de φ sont vraies : φ est satisfaisable |
+| [[TSP et sac à dos sont dans NP]] | Certificat : un ordre de visite ou un sous-ensemble d'objets, vérifié en O(n) |
+| [[Plus proche voisin sur le TSP à 4 villes]] | A → B → D → C → A, coût 80 : l'optimum ici, mais ce n'est pas garanti en général |
+| [[2-coloration d'un graphe biparti]] | Parcours depuis a en alternant : a, d, f en bleu, b, c, e en rouge ; toutes les arêtes relient bleu et rouge |
+| [[Pièges des problèmes NP-complets]] | Pseudo-polynomial, 2 contre 3, heuristique contre approximation, version décisionnelle, (n − 1)!/2, χ(G), plus proche voisin |
+
+## Fiche 5 : Maths complémentaires : dénombrement, logique, ensembles, graphes (TD 5 à 8)
+[[Fiche 5 - Maths complémentaires (TD 5 à 8)]]
+
+| Note | En une ligne |
+| --- | --- |
+| [[Symboles de logique]] | ∧ et, ∨ ou, ¬ non, ⇒ implique, ⇔ si et seulement si, ∀ pour tout, ∃ il existe |
+| [[Symboles des ensembles]] | ∈, ∉, ⊆, ∩, ∪, privé de, ∅, Σ* et la taille \|S\| d'un ensemble |
+| [[Vocabulaire des graphes]] | G = (V, E), n et m, adjacents, Kₙ, graphe complémentaire, connexe, cycle impair, biparti, BFS et DFS |
+| [[Composition, partie entière supérieure et combinaisons]] | g ∘ f applique f puis g, ⌈x⌉ arrondit au-dessus, C(n, k) compte les choix de k éléments parmi n |
+| [[Formules de dénombrement]] | n! pour un ordre, 2^n sous-ensembles, C(n, k) choix, k(k − 1)/2 paires, (n − 1)!/2 tours, 2^n affectations |
+| [[Tables de vérité de et, ou, implique]] | Tables de A ∧ B, A ∨ B et A ⇒ B ; l'implication n'est fausse que si A est vrai et B faux |
+| [[Règles de logique usuelles]] | Contraposée (A ⇒ B) ⇔ (¬B ⇒ ¬A), clause (a ∨ b) ⇔ (¬a ⇒ b), double négation |
+| [[Taille d'un nombre en bits]] | W s'écrit avec environ log₂ W bits, un nombre de b bits vaut jusqu'à environ 2^b, et 2^(log₂ n) = n |
+| [[Compter des possibilités]] | Identifier ce qu'on choisit, choisir la formule, enlever les doublons, vérifier sur un petit cas, conclure |
+| [[Prouver par contraposée ou par l'absurde]] | Écrire A ⇒ B, puis prouver ¬B ⇒ ¬A, ou supposer A et ¬B jusqu'à une contradiction |
+| [[Compter les ensembles stables de taille 2]] | C(4, 2) = 6 paires de sommets à tester ; en général C(n, k), exponentiel pour k ≈ n/2 |
+| [[Compter les tours du TSP]] | Départ fixé, 3! = 6 ordres, divisés par 2 pour le sens : 3 tours ; (n − 1)!/2 en général |
+| [[Contraposée dans une réduction]] | Lacc ≤m L_HALT donne : si L_HALT décidable alors Lacc décidable ; Lacc ne l'est pas, donc L_HALT non plus |
+| [[n³ n'est pas un O(n²)]] | Par l'absurde : n³ ≤ C × n² donnerait n ≤ C pour tout n assez grand, faux pour n = C + 1 |
+| [[Pièges de logique et de dénombrement]] | Ou inclusif, implication à prémisse fausse, contraposée contre réciproque, C(n, k) contre n^k, 2^n avec ∅, valeur contre taille |
 
 ## Toutes les notes (Évaluation de programmes)
 ```base

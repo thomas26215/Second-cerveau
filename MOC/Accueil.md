@@ -29,11 +29,12 @@ Point d'entrée du second cerveau.
 ## Métadonnées utilisées
 | Propriété | Valeurs |
 | --- | --- |
-| `type` | concept, methode, cours, exercice, plan, moc |
+| `type` | concept, methode, exemple, cours, exercice, fiche, plan, moc |
 | `matiere` | Ingénierie des exigences, Évaluation de programmes, Mathématiques, Anglais |
 | `theme` | regroupement dans la matière (ex. Qualité des exigences, Algèbre) |
 | `chapitre` | numéro(s) de chapitre |
 | `cours` | lien(s) vers le cours d'origine |
+| `td` | numéro du TD dont vient une fiche ou une note de fiche |
 | `tags` | `concept`, `definition`, `methode`, `formule`, `piege-qcm`, `acronyme`, `hors-cours`… |
 
 Recherche rapide : `tag:#piege-qcm`, `[matiere:Mathématiques]`, `[theme:Agile]` dans la recherche Obsidian.
