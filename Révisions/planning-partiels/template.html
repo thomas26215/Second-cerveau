@@ -1,0 +1,389 @@
+<title>Planning partiels 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout : une colonne étroite, la séance du jour en tête, le calendrier et la progression dessous */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --fg: #1b1f2a;
+  --muted: #5d6475;
+  --line: #dde1e8;
+  --accent: #3546c9;
+  --accent-soft: #e4e7fb;
+  --ep: #3546c9;
+  --idex: #0f8a7e;
+  --agc: #b9730d;
+  --en: #c2416b;
+  --rep: #6b7385;
+  --late: #c43d2f;
+  --late-soft: #fbe6e3;
+  --ok: #23824d;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12141b; --surface: #1b1e28; --surface-2: #242836; --fg: #e8eaf1; --muted: #9aa1b3; --line: #2f3444;
+    --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --rep: #9aa1b3;
+    --late: #ff7a6b; --late-soft: #3a1f1d; --ok: #5ccf8c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12141b; --surface: #1b1e28; --surface-2: #242836; --fg: #e8eaf1; --muted: #9aa1b3; --line: #2f3444;
+  --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --rep: #9aa1b3;
+  --late: #ff7a6b; --late-soft: #3a1f1d; --ok: #5ccf8c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 1.55rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.1rem; }
+.top { display: grid; gap: 12px; }
+.counters { display: flex; flex-wrap: wrap; gap: 8px; }
+.counter { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: grid; min-width: 0; }
+.counter b { font-family: var(--font-display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.counter span { color: var(--muted); font-size: 0.8rem; }
+.counter.hot b { color: var(--late); }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.status { font-size: 0.78rem; color: var(--muted); }
+.daynav { display: flex; align-items: center; gap: 8px; }
+.daynav h2 { flex: 1; min-width: 0; font-size: 1.25rem; }
+.daynav h2 small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.82rem; color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; min-height: 36px; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible, .task input:focus-visible, .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.today { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.dayhead { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+.banner { padding: 10px 16px; font-weight: 600; font-size: 0.9rem; background: var(--late-soft); color: var(--late); border-bottom: 1px solid var(--line); }
+.banner.info { background: var(--accent-soft); color: var(--accent); }
+.tasks { list-style: none; margin: 0; padding: 0; }
+.task { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--c); }
+.task:last-child { border-bottom: 0; }
+.task input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--c); cursor: pointer; }
+.task .body { min-width: 0; display: grid; gap: 3px; }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.75rem; }
+.chip { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c); }
+.dur { color: var(--muted); font-variant-numeric: tabular-nums; }
+.kind { color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; }
+.kind.devoir { color: var(--late); border-color: currentColor; }
+.prio { font-weight: 600; border-radius: 4px; padding: 0 6px; }
+.prio.p1 { background: var(--fg); color: var(--bg); }
+.prio.p2 { background: var(--surface-2); color: var(--fg); }
+.prio.p3 { color: var(--muted); border: 1px dashed var(--line); }
+.task.p3 { background: var(--bg); }
+.sep { padding: 6px 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); list-style: none; }
+.task .title { font-weight: 600; }
+.task .desc { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.task.done .title, .task.done .desc { text-decoration: line-through; opacity: 0.55; }
+.late { display: grid; gap: 8px; }
+.late .day { border-color: var(--late); }
+.late summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; color: var(--late); }
+.late .task .meta .from { color: var(--late); }
+.cal { display: grid; gap: 6px; }
+.calrow { display: grid; grid-template-columns: 52px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.calrow .wk { font-size: 0.72rem; color: var(--muted); align-self: center; }
+.calhead { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.cell { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px 6px; text-align: center; font-variant-numeric: tabular-nums; display: grid; gap: 4px; min-height: 46px; }
+.cell.off { background: transparent; border-style: dashed; color: var(--muted); cursor: default; }
+.cell .n { font-weight: 600; font-size: 0.85rem; }
+.cell .mini { height: 4px; margin: 0 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.cell .mini i { display: block; height: 100%; background: var(--ok); }
+.cell.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cell.isToday .n { color: var(--accent); }
+.cell.devoir { border-color: var(--late); }
+.cell.exam { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.cell.behind .mini i { background: var(--late); }
+.cell.marge { background: var(--accent-soft); border-color: transparent; }
+.subjects { display: grid; gap: 10px; }
+.subj { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 0.88rem; }
+.subj .bar { grid-column: 1 / -1; height: 6px; }
+.subj .bar > i { background: var(--c); }
+.subj .pct { font-variant-numeric: tabular-nums; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 14px; }
+.note { font-size: 0.82rem; color: var(--muted); }
+.rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Planning partiels 2027</h1>
+    <div class="counters" id="counters"></div>
+    <div>
+      <div class="bar" aria-hidden="true"><i id="globalBar" style="width:0%"></i></div>
+      <p class="status" id="status">Chargement de ta progression…</p>
+    </div>
+  </header>
+
+  <section class="late" id="lateBox" hidden></section>
+
+  <section aria-labelledby="dayTitle" style="display:grid;gap:12px">
+    <div class="daynav">
+      <button class="btn" id="prev" aria-label="Jour précédent">←</button>
+      <h2 id="dayTitle">…</h2>
+      <button class="btn today" id="goToday">Aujourd'hui</button>
+      <button class="btn" id="next" aria-label="Jour suivant">→</button>
+    </div>
+    <div class="day" id="dayCard"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="calTitle">
+    <h2 id="calTitle">Du 30 novembre au 27 janvier</h2>
+    <div class="cal" id="cal"></div>
+    <p class="note">Bordure rouge : rendu du devoir d'Évaluation de programmes. Cases bleutées : semaine de marge. Case foncée : examens. Barre rouge : jour passé pas terminé.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="subjTitle">
+    <h2 id="subjTitle">Avancement par matière</h2>
+    <div class="subjects" id="subjects"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">Les règles</h2>
+    <ol class="rules">
+      <li>Chaque jour est trié par priorité : <strong>Essentiel</strong>, puis <strong>Important</strong>, puis <strong>Si tu as le temps</strong>. Fais les blocs dans cet ordre.</li>
+      <li>Une journée est réussie quand <strong>tous les Essentiels</strong> sont cochés. Un « Si tu as le temps » non fait ne passe jamais en retard.</li>
+      <li>Un bloc n'est coché que s'il est <strong>vraiment fini</strong>. Sinon, il passe dans « En retard ».</li>
+      <li>Le retard se rattrape <strong>avant</strong> la séance du jour : les Essentiels en retard d'abord, du plus ancien au plus récent.</li>
+      <li>« Sans corrigé » veut dire : tu cherches au moins 15 minutes avant de regarder la solution.</li>
+      <li>La semaine du 20 au 26 janvier est une <strong>marge</strong> : elle sert d'abord à rattraper le retard, ensuite à réviser librement.</li>
+      <li>Pas de travail le week-end. Le 25 décembre et le 1er janvier sont libres.</li>
+    </ol>
+    <p class="note">Le planning est ajusté au fur et à mesure avec ce que tu donnes à Claude : plans de cours, nouvelles dates, nouveaux devoirs. Ta progression cochée est conservée.</p>
+    <p class="note">Algorithmes sur les graphes et combinatoire : planning provisoire, construit sur ton devoir 1 et les exercices de programmation linéaire. Envoie le plan de ton cours à Claude pour l'ajuster.</p>
+  </section>
+</div>
+
+<script id="plan-data" type="application/json">__PLAN__</script>
+<script>
+(() => {
+  const PLAN = JSON.parse(document.getElementById("plan-data").textContent);
+  const DAYS = PLAN.days;
+  const SUBJ = {
+    rep: { name: "Reprise", c: "var(--rep)" },
+    ep: { name: "Évaluation de programmes", c: "var(--ep)" },
+    idex: { name: "Ingénierie des exigences", c: "var(--idex)" },
+    agc: { name: "Graphes et combinatoire", c: "var(--agc)" },
+    en: { name: "Anglais", c: "var(--en)" },
+  };
+  const KIND = { apprendre: "apprendre", devoir: "devoir", exercice: "exercice", revision: "révision", marge: "marge" };
+  const PRIO = { 1: "Essentiel", 2: "Important", 3: "Si tu as le temps" };
+  const LS_KEY = "planning-partiels-done";
+  const done = new Map();
+  let db = null;
+  let saving = Promise.resolve();
+
+  const fmtLong = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const fmtShort = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" });
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const todayIso = iso(new Date());
+  const dayDiff = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
+  const hm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + String(m % 60).padStart(2, "0") : ""}` : `${m} min`);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  function defaultIndex() {
+    const i = DAYS.findIndex((d) => d.date >= todayIso);
+    return i === -1 ? DAYS.length - 1 : i;
+  }
+  let current = defaultIndex();
+
+  // ---------- stockage
+  function loadLocal() {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) JSON.parse(raw).forEach((id) => done.set(id, true)); } catch (e) {}
+  }
+  function saveLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify([...done.keys()])); } catch (e) {}
+  }
+  function setStatus(t) { document.getElementById("status").textContent = t; }
+
+  async function toggle(id, value) {
+    if (value) done.set(id, true); else done.delete(id);
+    saveLocal();
+    renderAll();
+    if (!db) return;
+    saving = saving.then(async () => {
+      try {
+        const ref = db.doc("progress/" + id);
+        if (value) await ref.set({ done: true, at: new Date().toISOString() });
+        else await ref.delete();
+        setStatus(statusText());
+      } catch (e) {
+        setStatus("Pas pu enregistrer en ligne : la case est gardée sur cet appareil.");
+      }
+    });
+  }
+
+  // ---------- calculs
+  const allTasks = DAYS.flatMap((d) => d.tasks.map((t) => ({ ...t, date: d.date })));
+  function statusText() {
+    const n = allTasks.filter((t) => done.has(t.id)).length;
+    return `${n} blocs terminés sur ${allTasks.length}` + (db ? " · enregistré en ligne" : " · enregistré sur cet appareil");
+  }
+  function lateTasks() {
+    return allTasks.filter((t) => t.date < todayIso && t.k !== "marge" && t.p < 3 && !done.has(t.id)).sort((a, b) => a.p - b.p || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  }
+
+  // ---------- rendu
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function taskItem(t, showDate) {
+    const li = el("li", "task p" + t.p + (done.has(t.id) ? " done" : ""));
+    li.style.setProperty("--c", SUBJ[t.s].c);
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.id = "cb-" + t.id + (showDate ? "-late" : ""); cb.checked = done.has(t.id);
+    cb.setAttribute("aria-label", "Terminé : " + t.t);
+    cb.addEventListener("change", () => toggle(t.id, cb.checked));
+    const body = el("div", "body");
+    const meta = el("div", "meta");
+    meta.append(el("span", "prio p" + t.p, PRIO[t.p]), el("span", "chip", SUBJ[t.s].name), el("span", "dur", hm(t.m)), el("span", "kind " + t.k, KIND[t.k] || t.k));
+    if (showDate) meta.append(el("span", "from", "prévu le " + fmtShort.format(parse(t.date))));
+    const label = el("label", "title", t.t); label.htmlFor = cb.id;
+    body.append(meta, label, el("div", "desc", t.d));
+    li.append(cb, body);
+    return li;
+  }
+
+  function renderCounters() {
+    const box = document.getElementById("counters"); box.replaceChildren();
+    const mk = (n, label, hot) => { const c = el("div", "counter" + (hot ? " hot" : "")); c.append(el("b", null, n), el("span", null, label)); box.append(c); };
+    const dDev = dayDiff(todayIso, PLAN.devoir), dEx = dayDiff(todayIso, PLAN.exam);
+    if (dDev >= 0) mk(dDev === 0 ? "Aujourd'hui" : "J-" + dDev, "rendu du devoir (18 déc.)", dDev <= 5);
+    if (dEx >= 0) mk(dEx === 0 ? "Aujourd'hui" : "J-" + dEx, "examens (27 janv.)", dEx <= 7);
+    const late = lateTasks();
+    mk(String(late.length), late.length === 1 ? "bloc en retard" : "blocs en retard", late.length > 0);
+    const n = allTasks.filter((t) => done.has(t.id)).length;
+    document.getElementById("globalBar").style.width = (100 * n / allTasks.length).toFixed(1) + "%";
+  }
+
+  function renderLate() {
+    const box = document.getElementById("lateBox"); box.replaceChildren();
+    const late = lateTasks();
+    if (!late.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const det = document.createElement("details");
+    det.open = late.length <= 6;
+    const mins = late.reduce((a, t) => a + t.m, 0);
+    det.append(el("summary", null, `En retard : ${late.length} bloc${late.length > 1 ? "s" : ""} (${hm(mins)}) à rattraper d'abord`));
+    const card = el("div", "day"); const ul = el("ul", "tasks");
+    late.forEach((t) => ul.append(taskItem(t, true)));
+    card.append(ul); det.append(card); box.append(det);
+  }
+
+  function renderDay() {
+    const d = DAYS[current];
+    const date = parse(d.date);
+    const title = document.getElementById("dayTitle"); title.replaceChildren();
+    title.append(cap(fmtLong.format(date)));
+    const rel = dayDiff(todayIso, d.date);
+    title.append(el("small", null, rel === 0 ? "Aujourd'hui" : rel === 1 ? "Demain" : rel === -1 ? "Hier" : rel > 0 ? `Dans ${rel} jours` : `Il y a ${-rel} jours`));
+    const card = document.getElementById("dayCard"); card.replaceChildren();
+    if (d.marge) card.append(el("div", "banner info", "Semaine de marge : rattrape d'abord le retard, puis révise librement."));
+    if (d.date === PLAN.devoir) card.append(el("div", "banner", "Jour du rendu du devoir d'Évaluation de programmes."));
+    if (todayIso > PLAN.days[PLAN.days.length - 1].date && current === DAYS.length - 1) card.append(el("div", "banner info", "Les révisions sont terminées. Bonne chance pour les examens du 27 janvier."));
+    else if (DAYS.findIndex((x) => x.date >= todayIso) === current && d.date !== todayIso) card.append(el("div", "banner info", "Pas de séance aujourd'hui : voici la prochaine."));
+    const total = d.tasks.reduce((a, t) => a + t.m, 0);
+    const nDone = d.tasks.filter((t) => done.has(t.id)).length;
+    const ess = d.tasks.filter((t) => t.p === 1);
+    const essDone = ess.filter((t) => done.has(t.id)).length;
+    const head = el("div", "dayhead");
+    head.append(el("span", null, `${hm(total)} en tout · Essentiels : ${hm(ess.reduce((a, t) => a + t.m, 0))}`), el("span", null, ess.length && essDone === ess.length ? "Journée réussie ✓" : `${nDone} / ${d.tasks.length} terminés`));
+    const ul = el("ul", "tasks");
+    const sorted = d.tasks.map((t, i) => [t, i]).sort((a, b) => a[0].p - b[0].p || a[1] - b[1]).map((x) => x[0]);
+    let last = 0;
+    sorted.forEach((t) => { if (t.p !== last) { last = t.p; ul.append(el("li", "sep", PRIO[t.p])); } ul.append(taskItem(t, false)); });
+    card.append(head, ul);
+    document.getElementById("prev").disabled = current === 0;
+    document.getElementById("next").disabled = current === DAYS.length - 1;
+  }
+
+  function renderCal() {
+    const box = document.getElementById("cal"); box.replaceChildren();
+    const head = el("div", "calrow");
+    head.append(el("span", "calhead", ""));
+    ["lun", "mar", "mer", "jeu", "ven"].forEach((x) => head.append(el("span", "calhead", x)));
+    box.append(head);
+    const byDate = new Map(DAYS.map((d, i) => [d.date, i]));
+    const first = parse(DAYS[0].date); first.setDate(first.getDate() - ((first.getDay() + 6) % 7));
+    const end = parse(PLAN.exam);
+    for (let w = new Date(first); w <= end; w.setDate(w.getDate() + 7)) {
+      const row = el("div", "calrow");
+      row.append(el("span", "wk", fmtShort.format(w)));
+      for (let k = 0; k < 5; k++) {
+        const day = new Date(w); day.setDate(w.getDate() + k);
+        const key = iso(day);
+        const i = byDate.get(key);
+        if (key === PLAN.exam) { const c = el("div", "cell exam"); c.append(el("span", "n", String(day.getDate())), el("span", null, "Exams")); row.append(c); continue; }
+        if (i === undefined) { const c = el("div", "cell off"); c.append(el("span", "n", key < DAYS[0].date || key > PLAN.exam ? "" : String(day.getDate()))); row.append(c); continue; }
+        const d = DAYS[i];
+        const n = d.tasks.filter((t) => done.has(t.id)).length;
+        const btn = el("button", "cell");
+        if (i === current) btn.classList.add("sel");
+        if (key === todayIso) btn.classList.add("isToday");
+        if (key === PLAN.devoir) btn.classList.add("devoir");
+        if (d.marge) btn.classList.add("marge");
+        if (key < todayIso && !d.marge && n < d.tasks.length) btn.classList.add("behind");
+        btn.setAttribute("aria-label", `${fmtLong.format(day)} : ${n} sur ${d.tasks.length} blocs terminés`);
+        const mini = el("span", "mini"); const fill = el("i"); fill.style.width = (100 * n / d.tasks.length) + "%"; mini.append(fill);
+        btn.append(el("span", "n", String(day.getDate())), mini);
+        btn.addEventListener("click", () => { current = i; renderAll(); document.getElementById("dayTitle").scrollIntoView({ behavior: "smooth", block: "start" }); });
+        row.append(btn);
+      }
+      box.append(row);
+    }
+  }
+
+  function renderSubjects() {
+    const box = document.getElementById("subjects"); box.replaceChildren();
+    ["ep", "idex", "agc", "en", "rep"].forEach((s) => {
+      const ts = allTasks.filter((t) => t.s === s);
+      const tot = ts.reduce((a, t) => a + t.m, 0);
+      const dn = ts.filter((t) => done.has(t.id)).reduce((a, t) => a + t.m, 0);
+      const row = el("div", "subj"); row.style.setProperty("--c", SUBJ[s].c);
+      const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (100 * dn / tot).toFixed(1) + "%"; bar.append(fill);
+      row.append(el("span", null, SUBJ[s].name), el("span", "pct", `${hm(dn)} / ${hm(tot)}`), bar);
+      box.append(row);
+    });
+  }
+
+  function renderAll() { renderCounters(); renderLate(); renderDay(); renderCal(); renderSubjects(); }
+
+  document.getElementById("prev").addEventListener("click", () => { if (current > 0) { current--; renderAll(); } });
+  document.getElementById("next").addEventListener("click", () => { if (current < DAYS.length - 1) { current++; renderAll(); } });
+  document.getElementById("goToday").addEventListener("click", () => { current = defaultIndex(); renderAll(); });
+
+  loadLocal();
+  renderAll();
+  setStatus(statusText());
+
+  // ---------- synchronisation en ligne
+  (async () => {
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) { setStatus(statusText()); return; }
+    const timer = setTimeout(() => setStatus("Connexion lente : ta progression en ligne n'est pas encore chargée."), 10000);
+    let first = true;
+    db.collection("progress").onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      if (first && snap.metadata.fromCache) return; // on attend la vraie réponse avant de remplacer les cases locales
+      const online = new Set(snap.docs.filter((d) => d.exists && d.data() && d.data().done).map((d) => d.id));
+      if (first && !snap.metadata.fromCache) {
+        first = false;
+        if (!snap.empty) { /* la progression en ligne fait foi */ } else
+        { // première connexion : on envoie les cases cochées sur cet appareil
+        const pending = [...done.keys()].filter((id) => !online.has(id));
+        pending.forEach((id) => { saving = saving.then(() => db.doc("progress/" + id).set({ done: true, at: new Date().toISOString() }).catch(() => {})); online.add(id); });
+        }
+      }
+      done.clear(); online.forEach((id) => done.set(id, true));
+      saveLocal(); renderAll(); setStatus(statusText());
+    }, () => { clearTimeout(timer); db = null; setStatus("Progression en ligne indisponible : elle est gardée sur cet appareil."); });
+  })();
+})();
+</script>

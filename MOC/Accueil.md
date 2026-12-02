@@ -14,6 +14,7 @@ Point d'entrée du second cerveau.
 | `Cours/Apprentissage/` | Les cours, courts, qui renvoient aux notes permanentes |
 | `Cours/Exercices/` | Exercices, fiches et devoirs |
 | `MOC/` | Les cartes de contenu (cette note) et l'index `Index.base` |
+| `Révisions/` | Le planning de révision des partiels et ses sources |
 
 ## Matières
 | MOC | Contenu |
@@ -22,6 +23,9 @@ Point d'entrée du second cerveau.
 | [[MOC Évaluation de programmes]] | Calculabilité et complexité : machines de Turing, indécidabilité, P vs NP |
 | [[MOC Mathématiques]] | Arithmétique, algèbre, géométrie |
 | [[MOC Anglais]] | Grammaire, vocabulaire, expression |
+
+## Révisions
+- [[Planning partiels 2027]] : calendrier jour par jour jusqu'aux examens du 27 janvier 2027
 
 ## Autres
 - [[Challenge CodinGame — Carnet de bord]]
