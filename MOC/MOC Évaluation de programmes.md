@@ -8,6 +8,7 @@ aliases: [MOC Calculabilité, MOC Complexité, Calculabilité et complexité]
 
 Cours : [[Avant-propos - Évaluation de programmes]] · [[Chapitre 1 - Introduction à l'évaluation de programmes]] · [[Chapitre 2 - Les machines de Turing]] · [[Chapitre 3 - Décidabilité et indécidabilité]] · [[Chapitre 4 - Classes de complexité]] · [[Chapitre 5 - P vs NP]]
 Exercices et quiz : [[Quiz du chapitre 1]] · [[Quiz du chapitre 2]] · [[Quiz du chapitre 3]] · [[Exercices du chapitre 3]] · [[Exercices du chapitre 4]] · [[Quiz du chapitre 4]] · [[Quiz final]] · [[Exercices du chapitre 5]]
+Révision : [[Fiche de révision - Évaluation de programmes]] · [[Pièges de l'examen d'Évaluation de programmes]]
 Fiches TD : [[Fiche 6 - Algorithmes et complexité (TD 4)|Fiche 6 (TD 4)]] · [[Fiche 1 - Récursivité et Master Theorem (TD 5)|Fiche 1 (TD 5)]] · [[Fiche 2 - Décidabilité, diagonalisation, réductions et Rice (TD 6)|Fiche 2 (TD 6)]] · [[Fiche 3 - P, NP et NP-complétude (TD 7)|Fiche 3 (TD 7)]] · [[Fiche 4 - Problèmes NP-complets classiques et stratégies (TD 8)|Fiche 4 (TD 8)]] · [[Fiche 5 - Maths complémentaires (TD 5 à 8)|Fiche 5 (TD 5 à 8)]]
 
 ## Problèmes et algorithmes

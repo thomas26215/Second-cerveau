@@ -6,9 +6,9 @@ aliases: [MOC IDEX, IDEX]
 ---
 # MOC Ingénierie des exigences
 
-Cours : [[Chapitre 1 - Introduction à l'ingénieurie des exigences]] · [[Chapitre 2 - Élicitation des exigences]]
+Cours : [[Chapitre 1 - Introduction à l'ingénieurie des exigences]] · [[Chapitre 2 - Élicitation des exigences]] · [[Chapitre 3 - Développement des exigences]]
 Exercices : [[Fiche 1]] · [[Devoir 1 - Prélèvement à la source]]
-Révision : [[Réussir une étude de cas d'exigences]]
+Révision : [[Fiche de révision - Ingénierie des exigences]] · [[Réussir une étude de cas d'exigences]] · [[Pièges de l'examen d'IDEX]]
 Examen : **mercredi 27 janvier 2027**
 
 ## Concept d'exigence
@@ -112,6 +112,38 @@ Examen : **mercredi 27 janvier 2027**
 | --- | --- |
 | [[Risque projet et risque produit]] | Ce que dit le cours sur les risques |
 | [[Rédiger un risque]] | Méthode issue du Devoir 1 |
+
+## Analyse des exigences
+| Note | En une ligne |
+| --- | --- |
+| [[Analyse des exigences]] | Cinq étapes après l'élicitation |
+| [[Estimation de la charge des exigences]] | Analogie ou algorithme |
+| [[Priorisation des exigences]] | Procédure en 4 étapes, échelles |
+| [[Acceptation des exigences]] | Accord formel, quand et pourquoi |
+| [[Modélisation des exigences et de la solution]] | Représentation partielle et abstraite |
+| [[Modèles d'analyse]] | Exigences, solution, conceptuel |
+| [[Diagrammes UML]] | Comportement et structure |
+| [[SysML]] | UML + exigences + paramètres |
+| [[Notation BPMN]] | Processus métier |
+| [[Maquettage et prototypage des interfaces utilisateurs]] | Vertical, horizontal, scénario |
+
+## Spécification
+| Note | En une ligne |
+| --- | --- |
+| [[Spécification des exigences]] | D'exigences ou de solution, IEEE 830 |
+| [[Degrés de formalisation d'une spécification]] | Non formelle, semi-formelle, formelle |
+| [[Documentation riche des exigences]] | Représentations reliées |
+
+## Agile : rôles et backlog
+| Note | En une ligne |
+| --- | --- |
+| [[Product Owner]] | Responsabilités, compétences, dangers |
+| [[Équipe de développement Agile]] | Acteur principal des exigences |
+| [[Scrum Master]] | Obstacles, objectif du sprint |
+| [[Backlog du produit]] | Référentiel des exigences |
+| [[Atelier d'exigences Agile]] | Raffinement et valeur métier |
+| [[Facteurs de valeur métier]] | Nouveau métier, vente, préservation… |
+| [[Rédaction des user stories]] | Description, critères, tests |
 
 ## Toutes les notes (Ingénierie des exigences)
 ```base
