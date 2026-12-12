@@ -1,168 +1,345 @@
-"""Génère le planning de révision (JSON) jusqu'aux examens du 27 janvier 2027."""
+"""Génère le planning de révision (JSON), version 2 : du 14 décembre 2026 aux examens du 27 janvier 2027.
+
+Repart de zéro (demandé par Thomas le 12/12/2026) avec les cinq matières d'examen, 1 h par jour
+de répétition espacée dans l'appli Interro (en plus des cours) et une semaine de révision du 20 au 26 janvier.
+Usage : python3 -I gen_plan.py > plan.json
+"""
 import datetime as dt
 import json
 import sys
 
-START = dt.date(2026, 11, 30)
+START = dt.date(2026, 12, 14)
 MARGE = dt.date(2027, 1, 20)
 EXAM = dt.date(2027, 1, 27)
 DEVOIR = dt.date(2026, 12, 18)
 FERIES = {dt.date(2026, 12, 25), dt.date(2027, 1, 1)}
+EXAM_SUBJECTS = ("ep", "agc", "alo", "fdt", "idex")
 
+B = {}
+
+
+def bloc(key, s, m, p, k, t, d):
+    """Un bloc de travail : matière, minutes, priorité (1 à 3), type, titre, consigne."""
+    assert key not in B, key
+    B[key] = {"s": s, "m": m, "p": p, "k": k, "t": t, "d": d}
+
+
+# ------------------------------------------------------------ Évaluation de programmes : le devoir (rendu le 18 déc.)
+bloc("DV1", "ep", 45, 1, "apprendre", "Fiche 3 — P, NP et certificats",
+     "Lis « Vocabulaire de P et NP », « Montrer qu'un problème est dans NP » et « Certificats de l'ensemble stable, de la clique, de SAT et de la 3-coloration ». Redis chaque définition avec tes mots.")
+bloc("DV2", "ep", 60, 1, "devoir", "Devoir — Ex. 3 : P, NP, Ensemble Stable dans NP",
+     "Rédige seul les définitions de P et de NP, puis montre qu'Ensemble Stable est dans NP en suivant la méthode : certificat, taille, vérification, temps.")
+bloc("DV3", "ep", 45, 1, "devoir", "Devoir — Ex. 3 (NP-complet) et Ex. 2",
+     "Définis NP-complet (les deux conditions). Ex. 2 : compte ce que l'algorithme naïf essaie et le travail fait pour chaque essai, écris le coût puis son ordre de grandeur, et calcule-le pour les valeurs de n de l'énoncé.")
+bloc("DV4", "ep", 45, 1, "apprendre", "Fiche 3 — Réductions polynomiales",
+     "« Construire une réduction polynomiale » et « Conséquences d'une réduction polynomiale », puis refais sans regarder la réduction de la clique à l'ensemble stable.")
+bloc("DV5", "ep", 60, 1, "devoir", "Devoir — Ex. 4 Q1 : Stable ≤p Couverture",
+     "Rédige la réduction avec tes mots : construction de l'instance, les deux sens de l'équivalence, temps polynomial.")
+bloc("DV6", "ep", 45, 1, "devoir", "Devoir — Ex. 4 Q2 : comprendre l'Ensemble Dominant",
+     "Dessine 3 petits graphes et trouve à la main un ensemble dominant de taille minimale dans chacun. Note ce qui change par rapport à une couverture de sommets.")
+bloc("DV7", "ep", 60, 1, "devoir", "Devoir — Ex. 4 Q2 : la réduction",
+     "À partir d'une instance (G, k) de Couverture, quelle instance d'Ensemble Dominant construire ? Teste tes idées sur tes petits graphes, puis rédige construction, deux sens et temps polynomial. Claude peut te poser des questions, pas te donner la réponse.")
+bloc("DV8", "ep", 30, 1, "devoir", "Devoir — Ex. 4 Q3 : décidabilité contre complexité",
+     "Relis « Problème décidable et indécidable » et « Problème traitable et non traitable » (ton point faible), puis réponds avec un exemple tiré de l'énoncé.")
+bloc("DV9", "ep", 60, 1, "devoir", "Machine de Turing, puis Ex. 1 Q1",
+     "« Machine de Turing », « Fonction de transition », « Configuration d'une machine de Turing », et déroule « Calcul sur la machine des mots de longueur paire ». Puis Ex. 1 Q1, en t'appuyant sur « Thèse de Church-Turing » et « Langage décidable ».")
+bloc("DV10", "ep", 60, 1, "devoir", "Devoir — Ex. 1 Q2 : la machine et son nombre d'actions",
+     "Décris l'idée de la machine (ses états, ce qu'elle lit et écrit pour tester une arête), puis estime son nombre d'actions en fonction de n et m.")
+bloc("DV11", "ep", 60, 1, "devoir", "Devoir — Partie II : le tableau dynamique",
+     "Calcule à la main le coût de chaque insertion jusqu'à la 10e en suivant la règle de l'énoncé, puis cherche le coût total pour N insertions et le coût d'une insertion en moyenne.")
+bloc("DV12", "ep", 30, 1, "devoir", "Devoir — Relecture",
+     "Relis tout le devoir, vérifie chaque formule et chaque justification, et note ce qui te fait encore douter.")
+bloc("DV13", "ep", 45, 1, "devoir", "Devoir — Mise au propre et rendu",
+     "Lève tes derniers doutes avec tes notes, mets en forme et dépose le devoir aujourd'hui.")
+
+# ------------------------------------------------------------ Évaluation de programmes : après le devoir (parties mécaniques d'abord)
+bloc("E1", "ep", 45, 1, "apprendre", "Définitions de base et pièges",
+     "Fiche de révision d'Évaluation de programmes : « Pièges à revoir en premier », puis la section 1 (problème, instance, problème de décision, algorithme mécanique, décidable contre traitable). Cache et récite.")
+bloc("E2", "ep", 60, 1, "exercice", "Calculer une complexité",
+     "Section 2 de la fiche : notations O et Θ, règles de comptage, sommes usuelles, boucles imbriquées. Puis TD 4, exercices 1 à 3 sans corrigé.")
+bloc("E3", "ep", 60, 1, "exercice", "Master Theorem",
+     "Section 3 : « Récurrence de type diviser pour régner », « Master Theorem » (l'exposant est log_b a, pas a), « Récurrences classiques ». Puis TD 5, exercice 1 sans corrigé.")
+bloc("E4", "ep", 45, 2, "exercice", "Déroulage : Hanoï et Fibonacci",
+     "« Complexité des tours de Hanoï », « Complexité de Fibonacci naïf », « Pièges de la récursivité ». Déroule T(n) = 2T(n−1) + 1 à la main, puis TD 5, exercices 2 et 3.")
+bloc("E5", "ep", 60, 2, "exercice", "Machines de Turing",
+     "Section 4 de la fiche : le septuplet et les transitions ; déroule « Machine qui ajoute 1 à un nombre binaire » sur 1011. Puis un exercice du TD 1 sans corrigé.")
+bloc("E6", "ep", 60, 2, "exercice", "P, NP et NP-complétude",
+     "Sections 5 et 6 : « Prouver qu'un problème est NP-complet en 5 étapes » et les deux réductions du TD 7. Puis TD 7, exercices 1 et 2 sans corrigé.")
+bloc("E7", "ep", 45, 2, "apprendre", "Problèmes NP-complets classiques",
+     "« Frontière entre 2 et 3 », « Complexité pseudo-polynomiale », « Quatre stratégies face à un problème NP-difficile », « Pièges des problèmes NP-complets ». Puis TD 8, exercice 1.")
+bloc("E8", "ep", 45, 3, "apprendre", "Décidabilité (en dernier)",
+     "Section 7 de la fiche : R, RE et co-RE, problème de l'arrêt, sens d'une réduction, théorème de Rice. Seulement si le reste est acquis.")
+bloc("E9", "ep", 90, 1, "exercice", "Examen blanc d'Évaluation de programmes (1 h 30)",
+     "Refais les exercices 2 à 4 du devoir sans notes, chronométré, comme le jour J.")
+bloc("E10", "ep", 30, 1, "revision", "Correction de l'examen blanc",
+     "Compare avec ta copie corrigée et la fiche ; ajoute ce qui a raté à tes pièges.")
+
+# ------------------------------------------------------------ Algorithmes sur les graphes et combinatoire
+bloc("A1", "agc", 30, 1, "apprendre", "L'examen et les objets autorisés",
+     "« Réussir l'examen d'AGC » (3 exercices qui reviennent chaque année), « Objets algorithmiques autorisés en AGC » (Liste, File, Pile) et « Pièges de l'examen d'AGC ».")
+bloc("A2", "agc", 90, 1, "exercice", "Prog. linéaire — Modéliser",
+     "« Optimisation combinatoire » et « Programme linéaire » : variables, fonction objectif, contraintes. Puis ExosProgLin, exercice 1 : écris le programme linéaire seul.")
+bloc("A3", "agc", 90, 1, "exercice", "Prog. linéaire — Résolution graphique",
+     "« Résolution graphique d'un programme linéaire » : trace les contraintes et le polygone, fais glisser la droite objectif. ExosProgLin, exercices 2 et 5.")
+bloc("A4", "agc", 60, 1, "exercice", "Prog. linéaire — Formes canonique et standard",
+     "« Forme canonique et forme standard » (variables d'écart), puis ExosProgLin, exercice 3 (réécriture).")
+bloc("A5", "agc", 90, 1, "exercice", "Simplexe — Principe et premier pivot",
+     "« Méthode du simplexe » : variables de base et hors base, variable entrante, variable sortante. Déroule le premier pivot sur l'exercice 1 ; la FAQ du cours (faq.pdf) répond aux doutes classiques.")
+bloc("A6", "agc", 75, 1, "exercice", "Simplexe — Jusqu'à l'optimum",
+     "Termine le simplexe de l'exercice 1, puis refais l'exercice 2 au simplexe et vérifie que tu retrouves la solution graphique.")
+bloc("A7", "agc", 75, 1, "exercice", "Prog. linéaire — Réduire à deux variables",
+     "« Réduire un programme linéaire à deux variables », puis ExosProgLin, exercice 4 (aliment pour bétail) seul.")
+bloc("A8", "agc", 75, 1, "exercice", "Prog. linéaire — Exercice d'annale",
+     "Exercice 3 de AGC-exam2526 (vente de fruits) seul, puis compare avec Correction-AGC-exam2526 et la note « Vente de fruits par programmation linéaire ».")
+bloc("A9", "agc", 75, 1, "apprendre", "Prog. dynamique — Principe",
+     "« Programmation dynamique » et « Mémoïsation » : sous-structure optimale, récurrence, tableau. Puis le premier exercice de ExosProgDyn.")
+bloc("A10", "agc", 90, 1, "exercice", "Prog. dynamique — Concevoir un algorithme",
+     "« Concevoir un algorithme de programmation dynamique » : refais le sac à dos (tableau V[i][c]) sans regarder, puis un exercice de ExosProgDyn.")
+bloc("A11", "agc", 60, 2, "exercice", "Prog. dynamique — Exercices",
+     "Un exercice de plus de ExosProgDyn, en écrivant les quatre étapes : structure, récurrence, algorithme, complexité.")
+bloc("A12", "agc", 75, 1, "apprendre", "Glouton — Principe et preuve",
+     "« Programmation gloutonne », « Prouver qu'un algorithme glouton est optimal ou non », « Problème du choix d'activités ».")
+bloc("A13", "agc", 60, 2, "exercice", "Glouton — Exercices",
+     "Un ou deux exercices de ExosProgGlouton, puis « Glouton ou dynamique ».")
+bloc("A14", "agc", 90, 1, "exercice", "Exercice d'annale — dynamique ou glouton",
+     "Exercice 2 de AGC-exam2526 seul, puis compare avec Correction-AGC-exam2526.")
+bloc("DM1", "agc", 105, 1, "devoir", "DM2 d'AGC — Exercice 1 (ton travail)",
+     "Plus long chemin dans un graphe trié. Le sujet interdit l'IA (c'est une fraude) : travaille seul, avec ton cours et tes notes. Date de rendu à vérifier sur Moodle ; si elle tombe plus tôt, avance ces blocs.")
+bloc("DM2", "agc", 105, 1, "devoir", "DM2 d'AGC — Exercice 2 (ton travail)",
+     "Le damier. Même règle : seul, sans IA.")
+bloc("DM3", "agc", 30, 1, "devoir", "DM2 d'AGC — Relecture et rendu",
+     "Vérifie que chaque réponse est justifiée et que tes algorithmes n'utilisent que Liste, File et Pile, puis dépose le devoir.")
+bloc("G1", "agc", 75, 2, "apprendre", "Graphes — Vocabulaire, mémoire, connexité",
+     "« Graphe, sommet, arête et arc », « Adjacence, incidence et successeurs », « Représenter un graphe en mémoire », « Chemin, chaîne, cycle et circuit », « Connexité et forte connexité », « Calculer les composantes connexes ».")
+bloc("G2", "agc", 75, 1, "exercice", "Graphes — Parcours en largeur et en profondeur",
+     "« Bordure et parcours d'un graphe », « Parcours en largeur », « Parcours en profondeur », « Retrouver un chemin avec le tableau des pères ». Déroule les deux parcours à la main sur un graphe de 6 sommets.")
+bloc("G3", "agc", 90, 2, "exercice", "Graphes — Plus courts chemins",
+     "« Algorithme de Dijkstra », « Algorithme de Bellman-Ford », « Algorithme de Floyd-Warshall ». Déroule Dijkstra à la main, puis dis quand chacun s'applique.")
+bloc("G4", "agc", 90, 1, "apprendre", "Arbres et problèmes classiques",
+     "« Arbre, forêt et arborescence », « Trier avec un arbre binaire », « Arbre couvrant de poids minimal », « Coloration gloutonne d'un graphe », « Cycles eulériens et postier chinois », « Cycles hamiltoniens et approximation du voyageur de commerce ».")
+bloc("G5", "agc", 75, 1, "exercice", "Écrire un algorithme sur un graphe",
+     "Un exercice de ExosAlgoGraphes : d'abord « proposer une solution » en phrases, puis « donner l'algorithme » avec Liste, File et Pile seulement, commenté.")
+bloc("G6", "agc", 90, 1, "exercice", "Exercice d'annale — graphe ou arbre",
+     "Exercice 1 de AGC-exam2526 seul, puis compare avec Correction-AGC-exam2526.")
+bloc("A15", "agc", 180, 1, "exercice", "Examen blanc d'AGC (3 h)",
+     "exam2425 en entier, chronométré, sans document. Commence par la programmation linéaire.")
+bloc("A16", "agc", 45, 1, "revision", "Correction de l'examen blanc d'AGC",
+     "Il n'y a pas de corrigé pour 2024-2025 : compare avec tes notes et le corrigé de 2025-2026, puis montre tes réponses à Claude.")
+
+# ------------------------------------------------------------ Architectures logicielles à objets
+bloc("L1", "alo", 30, 1, "apprendre", "L'examen et les bases objet",
+     "« Réussir l'examen d'ALO » (barème, QCM à −0,25, un pattern non nommé ne rapporte rien), « Pièges de l'examen d'ALO », « Encapsulation, héritage et polymorphisme ».")
+bloc("L2", "alo", 90, 1, "apprendre", "UML — Classes et relations",
+     "« Représenter une classe en UML », « Relations entre classes en UML », « Multiplicités en UML », « Agrégation ou composition », « Classe d'association ». Dessine un exemple de chaque relation sans regarder.")
+bloc("L3", "alo", 90, 1, "exercice", "UML — Diagramme de classes à partir d'un énoncé",
+     "« Construire un diagramme de classes à partir d'un énoncé », puis le devoir 1 d'ALO (anneeA_devoir1_sujet), parties 1 et 2 sans corrigé ; compare avec anneeA_devoir1_corrige.")
+bloc("L4", "alo", 90, 1, "apprendre", "Les principes SOLID",
+     "Les cinq notes de principes et « Principes SOLID ». Pour chaque lettre : la définition, un exemple de violation, la correction.")
+bloc("L5", "alo", 75, 2, "apprendre", "Patterns — Principes GoF et création",
+     "« Principes des patrons GoF », « Privilégier la composition à l'héritage », « Design pattern et anti-pattern », puis Singleton, Builder, Fabrique et Fabrique abstraite : intention et schéma.")
+bloc("L6", "alo", 75, 1, "apprendre", "Patterns — Structure",
+     "Composite, Décorateur, Adaptateur, Façade : intention, schéma de classes, quand l'utiliser. Redessine chaque schéma de mémoire.")
+bloc("L7", "alo", 75, 1, "apprendre", "Patterns — Comportement (1)",
+     "Stratégie, État, Observateur : intention, schéma, et la différence entre Stratégie et État.")
+bloc("L8", "alo", 75, 1, "apprendre", "Patterns — Comportement (2)",
+     "Commande, Patron de méthode, Visiteur : intention, schéma, un exemple pour chacun.")
+bloc("L9", "alo", 60, 1, "exercice", "Choisir le bon pattern",
+     "« Choisir le bon design pattern » et « Confusions fréquentes entre design patterns ». Cache la colonne des patterns et retrouve-la à partir du besoin.")
+bloc("L10", "alo", 75, 1, "exercice", "Refactoring",
+     "« Code smell », « Refactoring », « Des code smells vers les patterns ». Puis le devoir 1 d'ALO, parties 5 et 6 sans corrigé : relève au moins trois problèmes en nommant le principe ou le smell.")
+bloc("L11", "alo", 60, 2, "exercice", "Diagramme de séquence et code",
+     "« Diagramme de séquence », puis le devoir 1 d'ALO, parties 3 et 4 sans corrigé.")
+bloc("L12", "alo", 60, 2, "apprendre", "Architectures",
+     "« Architecture logicielle », « Architecture en couches », « Client-serveur et pair à pair », « Monolithe et microservices », « Modèle MVC », « Injection de dépendances ».")
+bloc("L13", "alo", 75, 1, "exercice", "Conception avec patterns",
+     "Demande à Claude un énoncé de conception avec 4 ou 5 points d'attention. Pour chacun : le pattern, son nom écrit sur le schéma, une phrase de justification.")
+bloc("L14", "alo", 60, 1, "revision", "Patterns de mémoire et pièges",
+     "Redessine les 14 patterns de mémoire, puis relis « Pièges de l'examen d'ALO ».")
+bloc("L15", "alo", 180, 1, "exercice", "Examen blanc d'ALO (3 h)",
+     "examen3_sujet en entier, chronométré, sans document. Au QCM, ne réponds pas quand tu hésites.")
+bloc("L16", "alo", 60, 1, "revision", "Correction de l'examen blanc d'ALO",
+     "examen3_corrige partie par partie : note les points perdus et pourquoi.")
+
+# ------------------------------------------------------------ Fondement du test
+bloc("F1", "fdt", 30, 1, "apprendre", "L'examen et ses pièges",
+     "« Réussir l'examen de FDT » (80 QCM, pas de points négatifs : réponds à tout) et « Pièges des QCM de FDT ».")
+bloc("F2", "fdt", 90, 1, "apprendre", "Ch. 1 — Pourquoi tester",
+     "« Objectifs du test », « Test et débogage », « Erreur, défaut, défaillance et cause racine », « Assurance qualité et contrôle qualité », « Les sept principes du test » (récite-les dans l'ordre).")
+bloc("F3", "fdt", 60, 2, "apprendre", "Ch. 1 — Processus, testware et rôles",
+     "« Activités et testware du processus de test », « Contexte du processus de test », « Traçabilité en test », « Rôles de management des tests et de testeur », « Compétences du testeur », « Approche équipe intégrée », « Indépendance du test ».")
+bloc("F4", "fdt", 60, 2, "apprendre", "Ch. 2 — Le test dans le cycle de vie",
+     "« Le test dans le cycle de vie du développement », « TDD, ATDD et BDD », « DevOps et test », « Approche shift left », « Rétrospectives et amélioration des processus ».")
+bloc("F5", "fdt", 75, 1, "apprendre", "Ch. 2 — Niveaux et types de test",
+     "« Niveaux de test », « Types de test », « Test de confirmation et test de régression », « Test de maintenance ».")
+bloc("F6", "fdt", 60, 2, "apprendre", "Ch. 3 — Test statique et revues",
+     "« Test statique », « Bénéfices du feedback précoce et fréquent », « Processus de revue », « Rôles dans une revue », « Types de revues », « Facteurs de réussite des revues ».")
+bloc("F7", "fdt", 90, 1, "exercice", "Ch. 4 — Partitions et valeurs limites",
+     "« Familles de techniques de test », « Partitions d'équivalence », « Analyse des valeurs limites ». Refais les calculs de couverture et de nombre minimal de tests.")
+bloc("F8", "fdt", 75, 1, "exercice", "Ch. 4 — Tables de décision et transitions d'état",
+     "« Test par tables de décision », « Test de transition d'état » : construis une table et un diagramme d'états, puis compte les cas de test.")
+bloc("F9", "fdt", 60, 2, "apprendre", "Ch. 4 — Boîte blanche et expérience",
+     "« Test et couverture des instructions », « Test et couverture des branches », « Valeur du test boîte blanche », « Estimation d'erreurs », « Test exploratoire », « Test basé sur des checklists ».")
+bloc("F10", "fdt", 45, 2, "apprendre", "Ch. 4 — Approches collaboratives",
+     "« User stories collaboratives et critères d'acceptation », « Développement piloté par les tests d'acceptation ».")
+bloc("F11", "fdt", 75, 1, "exercice", "Ch. 5 — Planification et estimation",
+     "« Plan de test », « Contribution du testeur à la planification agile », « Critères d'entrée et de sortie », « Techniques d'estimation des tests » (refais les calculs à trois points et par ratio), « Priorisation des cas de test », « Pyramide des tests », « Quadrants de test ».")
+bloc("F12", "fdt", 60, 2, "apprendre", "Ch. 5 — Risques, pilotage et défauts",
+     "« Risque en test », « Analyse et contrôle des risques produit », « Pilotage, contrôle et clôture des tests », « Métriques de test », « Rapports de test et communication », « Gestion de la configuration », « Gestion des défauts et rapport de défaut ».")
+bloc("F13", "fdt", 30, 2, "apprendre", "Ch. 6 — Outils de test",
+     "« Outils de test », « Bénéfices et risques de l'automatisation des tests ».")
+bloc("F14", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q1 à Q9",
+     "Régulateur de vitesse (Etude_de_cas_ISTQB_Fondation_V4.0_Enoncé) : variables, calibrations, logique. Réponds dans Template_Reponse_Etude_de_cas.xlsx. Date de rendu à vérifier.")
+bloc("F15", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q10 à Q14",
+     "Partitions d'équivalence et valeurs limites de VEHICLE_SPEED.")
+bloc("F16", "fdt", 60, 2, "exercice", "Étude de cas ISTQB — Q15 à Q23",
+     "Combinatoires et MC/DC, puis estimation du nombre de tests.")
+bloc("F17", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q24 à Q26",
+     "Fiche de test (Template Fiche de Tests.xlsx) et exécution sur le simulateur EXPLEO_CC (Windows), puis compare avec Corrige_Reponse_Etude_de_cas.xlsx et Corrige_Fiche_de_Tests.xlsx.")
+bloc("F18", "fdt", 45, 1, "exercice", "Questions d'entraînement Expleo",
+     "« FDT - Testeur Certifié Niveau Fondation_V4.0_260923_Enoncés » : réponds sans regarder, puis vérifie avec les notes du chapitre.")
+bloc("F19", "fdt", 180, 1, "exercice", "Examen blanc de FDT (3 h)",
+     "Sujet_Examen_FDT_2025_2026 : 80 questions en 3 h, sans matériel. Réponds à tout.")
+bloc("F20", "fdt", 60, 1, "revision", "Correction de l'examen blanc de FDT",
+     "Correction_Examen_FDT_2025_2026 : classe tes erreurs par chapitre et relis les notes concernées.")
+
+# ------------------------------------------------------------ Ingénierie des exigences
+bloc("I1", "idex", 60, 2, "apprendre", "Ch. 1 — L'exigence et ses types",
+     "Fiche de révision d'IDEX, section 1 : « Exigence », « Besoin, problème, produit d'activité et solution », « Types d'exigences », « Exigence fonctionnelle et non fonctionnelle », « ISO 25010 », « Exigence interne et externe », « Niveaux d'exigences et raffinement ».")
+bloc("I2", "idex", 60, 1, "apprendre", "Ch. 1 — Attributs et qualité",
+     "Section 2 : MoSCoW, criticité, valeur métier, statut, qualité, « INVEST » (S = Small et V = Valuable, pas SMART !), vérification et validation.")
+bloc("I3", "idex", 60, 2, "apprendre", "Ch. 1 — Processus, cycle en V et Agile",
+     "Sections 3 et 4 : processus, développement et gestion des exigences, rôles, normes ; cycle en V et Agile, Scrum, user story, critères d'acceptation, hiérarchie agile.")
+bloc("I4", "idex", 60, 2, "exercice", "Ch. 1 — Exercices",
+     "Cahier des exercices du chapitre 1 sans corrigé, puis la correction. En vrai / faux, écris toujours la correction d'une affirmation fausse.")
+bloc("I5", "idex", 60, 1, "apprendre", "Ch. 2 — Parties prenantes et SMART",
+     "Section 5 : partie prenante, client, contrat, vision, « SMART », identification des parties prenantes. Puis « Pièges de l'examen d'IDEX » : INVEST et SMART côte à côte.")
+bloc("I6", "idex", 75, 2, "apprendre", "Ch. 2 — Élicitation et description",
+     "Section 6 : les 10 techniques en 4 familles, choisir une technique, gabarits de phrases, modèles graphiques.")
+bloc("I7", "idex", 60, 2, "exercice", "Ch. 2 — Exercices",
+     "Cahier des exercices du chapitre 2 sans corrigé, puis la correction.")
+bloc("I8", "idex", 75, 1, "apprendre", "Ch. 3 — Analyse des exigences",
+     "Section 7 : les 5 étapes de l'analyse, estimation (analogie ou algorithme), priorisation, acceptation (quand, qui, pourquoi).")
+bloc("I9", "idex", 60, 2, "apprendre", "Ch. 3 — Modèles et spécification",
+     "« Modèles d'analyse » (exigences, solution, conceptuel), « Diagrammes UML », « SysML », maquettage, « Spécification des exigences », « Degrés de formalisation d'une spécification ».")
+bloc("I10", "idex", 60, 2, "apprendre", "Ch. 3 — Les exigences en Agile",
+     "Section 9 : Product Owner, équipe de développement, Scrum Master, backlog du produit, atelier d'exigences, facteurs de valeur métier.")
+bloc("I11", "idex", 60, 1, "apprendre", "Méthode de l'étude de cas",
+     "« Réussir une étude de cas d'exigences », « Rédiger un objectif SMART », « Rédiger un risque ». Relis ton devoir 1 et ses corrections.")
+bloc("I12", "idex", 60, 1, "exercice", "YouBank — Objectifs métier",
+     "À partir du document 01 (présentation), écris toi-même les objectifs métier SMART, puis compare avec le document 02.")
+bloc("I13", "idex", 60, 1, "exercice", "YouBank — Parties prenantes et besoins",
+     "Écris toi-même la liste des parties prenantes et des besoins métier, puis compare avec les documents 03 et 04.")
+bloc("I14", "idex", 45, 1, "exercice", "YouBank — Risques produit et projet",
+     "Écris 5 risques (probabilité × impact), puis compare avec le document 05.")
+bloc("I15", "idex", 60, 2, "exercice", "YouBank — Processus et spécification",
+     "Lis le processus BPMN (document 06), rédige 5 exigences avec un gabarit, puis compare avec la spécification (document 07).")
+bloc("I16", "idex", 90, 1, "exercice", "Étude de cas chronométrée (1 h 30)",
+     "Refais le devoir 1 (prélèvement à la source) en 1 h 30 sans ta copie : objectifs, risques, parties prenantes, exigences. Compare ensuite avec ta copie corrigée.")
+bloc("I17", "idex", 45, 1, "revision", "Pièges et vrai / faux",
+     "« Pièges de l'examen d'IDEX », puis 10 vrai / faux (appli ou Claude) : corrige toujours les affirmations fausses.")
+
+# ------------------------------------------------------------ Anglais : pas d'examen, rendus en ligne et participation
+for n in range(1, 6):
+    bloc(f"N{n}", "en", 60, 2, "exercice", "Anglais — Rendus en ligne et participation",
+         "Fais les rendus en ligne de la semaine et prépare ta participation. L'anglais n'est pas à l'examen : rien d'autre à réviser.")
+
+# ------------------------------------------------------------ Les séances, jour par jour
+JOURS = {
+    "2026-12-14": ["DV1", "DV2", "DV3", "A1", "A2"],
+    "2026-12-15": ["DV4", "DV5", "DV6", "L1", "L2"],
+    "2026-12-16": ["DV7", "DV8", "DV9", "F1", "F2"],
+    "2026-12-17": ["DV10", "DV11", "DV12", "I1", "I2"],
+    "2026-12-18": ["DV13", "A3", "L3", "N1"],
+    "2026-12-21": ["E1", "A4", "A5", "F3"],
+    "2026-12-22": ["A6", "L4", "I3", "F4"],
+    "2026-12-23": ["E2", "A7", "L5", "I4"],
+    "2026-12-24": ["A8", "F5", "L6", "N2"],
+    "2026-12-28": ["E3", "A9", "A10", "I5"],
+    "2026-12-29": ["A11", "A12", "L7", "F6"],
+    "2026-12-30": ["E4", "A13", "A14", "I6"],
+    "2026-12-31": ["DM1", "L8", "F14", "N3"],
+    "2027-01-04": ["DM2", "F7", "I7"],
+    "2027-01-05": ["DM3", "G1", "F8", "L9", "E5"],
+    "2027-01-06": ["E6", "G2", "I8", "L10"],
+    "2027-01-07": ["G3", "F9", "F15", "I9", "I14"],
+    "2027-01-08": ["E7", "G4", "L11", "F10", "N4"],
+    "2027-01-11": ["G5", "G6", "F11", "I10"],
+    "2027-01-12": ["A15", "L12", "I11"],
+    "2027-01-13": ["A16", "L13", "F12", "F13", "I12"],
+    "2027-01-14": ["L15", "F18", "I13"],
+    "2027-01-15": ["F19", "L16", "N5"],
+    "2027-01-18": ["F20", "E9", "I15", "L14"],
+    "2027-01-19": ["E10", "I16", "F16", "F17", "I17", "E8"],
+}
+
+RATTRAPAGE = "Rattrape d'abord les blocs « En retard », les Essentiels en premier. S'il ne reste rien, révise la matière où tu te sens le plus faible."
+MARGE_JOURS = {
+    "2027-01-20": [("rep", 90, 1, "Rattrapage", RATTRAPAGE),
+                   ("agc", 90, 2, "Révision d'AGC", "Refais un exercice raté à l'examen blanc, puis relis « Pièges de l'examen d'AGC ». En cas de doute, commence par la programmation linéaire."),
+                   ("alo", 60, 2, "Révision d'ALO", "Redessine 5 patterns de mémoire et relis « Pièges de l'examen d'ALO ».")],
+    "2027-01-21": [("rep", 90, 1, "Rattrapage", RATTRAPAGE),
+                   ("fdt", 90, 2, "Révision de FDT", "Refais les questions ratées à l'examen blanc et relis « Pièges des QCM de FDT »."),
+                   ("idex", 60, 2, "Révision d'IDEX", "« Pièges de l'examen d'IDEX » (INVEST contre SMART), puis une partie de l'étude de cas YouBank.")],
+    "2027-01-22": [("rep", 60, 1, "Rattrapage", RATTRAPAGE),
+                   ("ep", 60, 2, "Révision d'Évaluation de programmes", "« Pièges de l'examen d'Évaluation de programmes », puis un Master Theorem et un calcul de boucles sans notes."),
+                   ("agc", 90, 2, "Révision d'AGC", "Un exercice de programmation dynamique et un simplexe complet, sans aide."),
+                   ("en", 30, 2, "Anglais — Derniers rendus", "Vérifie qu'il ne manque aucun rendu en ligne.")],
+    "2027-01-25": [("rep", 60, 1, "Rattrapage", RATTRAPAGE),
+                   ("alo", 60, 2, "Révision d'ALO", "Refais la partie conception de l'examen blanc sans regarder ta copie."),
+                   ("fdt", 60, 2, "Révision de FDT", "Relis le résumé de la fiche de FDT, puis 20 questions de l'examen blanc prises au hasard."),
+                   ("idex", 60, 2, "Révision d'IDEX", "Relis le résumé de la fiche d'IDEX et fais 10 vrai / faux.")],
+    "2027-01-26": [("rep", 60, 1, "Veille d'examen", "Relis seulement les résumés (« L'essentiel ») des cinq fiches et les notes de pièges. Prépare tes affaires et couche-toi tôt.")],
+}
+
+# ------------------------------------------------------------ Construction
 days = []
 d = START
 while d < EXAM:
     if d.weekday() < 5 and d not in FERIES:
-        days.append(d)
+        days.append(d.isoformat())
     d += dt.timedelta(days=1)
+expected = set(JOURS) | set(MARGE_JOURS)
+assert set(days) == expected, sorted(set(days) ^ expected)
 
-# ---------------------------------------------------------------- Évaluation de programmes
-# (minutes, titre, consigne, kind)  kind : apprendre | devoir | exercice | revision
-EP = {'2026-11-30': [(60, 'Fiche 3 — Définitions : P, NP, certificat', 'Ouvre « Vocabulaire de P et NP ». Pour chaque ligne, dis-la à voix haute avec tes mots, puis cache la colonne « En clair » et retrouve-la.', 'apprendre'), (60, 'Fiche 3 — Problèmes de graphes', '« Problèmes de graphes classiques » et « Graphe complémentaire ». Dessine un graphe à 5 sommets et trouve à la main une clique, un stable et une couverture.', 'apprendre')], '2026-12-01': [(60, "Fiche 3 — Méthode A : montrer qu'un problème est dans NP", "« Montrer qu'un problème est dans NP » puis le tableau des 4 certificats. Refais la colonne CLIQUE sans regarder.", 'apprendre'), (60, 'Devoir — Ex. 3 Q1 à Q3', 'Rédige seul : définition de P, de NP, puis Ensemble Stable ∈ NP avec les 5 étapes de la méthode A.', 'devoir')], '2026-12-02': [(60, 'Fiche 3 — Méthode B : réductions', '« Construire une réduction polynomiale », puis CLIQUE ≤p STABLE et STABLE ≤p COUVERTURE. Refais la 2e sans regarder.', 'apprendre'), (60, 'Devoir — Ex. 3 Q4 et Ex. 4 Q1', 'Rédige NP-complet (les deux conditions !) puis la réduction Stable ≤p Couverture par Sommets.', 'devoir')], '2026-12-03': [(60, 'Fiche 6 — Puissances, logs, hiérarchie', '« Règles de calcul sur les puissances et les logs » et « Hiérarchie des complexités ». Calcule log₂ 64, log₃ 81, 100¹⁰ en puissance de 10.', 'apprendre'), (60, 'Fiche 6 — Comparer deux ordres de grandeur', 'Méthode A + exemples 10¹⁰⁰ contre 100¹⁰ et n⁵ contre 2ⁿ. Refais-les sur une feuille.', 'apprendre')], '2026-12-04': [(60, 'Fiche 6 — Prouver ou réfuter f = O(g)', 'Méthode B + 3ⁿ ≠ O(2ⁿ), log 3ⁿ = O(log 2ⁿ), n³ ≠ O(n²). Refais les trois sans regarder.', 'apprendre'), (60, 'Fiche 6 — Processeur plus rapide et boucles', "« Gain d'un processeur plus rapide », « Sommes usuelles », « Triple boucle imbriquée ».", 'apprendre')], '2026-12-07': [(60, 'Devoir — Ex. 2 Q1', 'Compte les sous-ensembles (2ⁿ) et les arêtes testées (m) : écris f(n, m) puis le O.', 'devoir'), (60, 'Devoir — Ex. 2 Q2', 'Calcule f pour n = 10, 20, 40 et le temps à 10⁻⁶ s par action. Conclus sur « raisonnable ».', 'devoir')], '2026-12-08': [(45, "Comprendre l'Ensemble Dominant", 'Dessine 3 petits graphes et trouve à la main un ensemble dominant de taille minimale dans chacun.', 'apprendre'), (75, 'Devoir — Ex. 4 Q2 : chercher la réduction', 'Méthode B de la fiche 3 : à partir de (G, k) pour CS, quelle instance de ED construire ? Teste tes idées sur un petit graphe.', 'devoir')], '2026-12-09': [(60, 'Devoir — Ex. 4 Q2 : rédiger', "Rédige la construction, les deux sens de l'équivalence et le temps polynomial. Montre-la à Claude.", 'devoir'), (60, 'Chapitre 1 — Indécidable ou non traitable', "« Problème décidable et indécidable » et « Problème traitable et non traitable ». C'est ton point faible : fais la différence avec le puzzle des singes.", 'apprendre')], '2026-12-10': [(60, 'Devoir — Ex. 4 Q3', 'Décidabilité contre complexité, avec un exemple pris dans Graphopolis.', 'devoir'), (60, 'Chapitre 2 — La machine de Turing', "« Composants d'une machine de Turing », « Machine de Turing » (septuplet), « Fonction de transition ».", 'apprendre')], '2026-12-11': [(60, 'Chapitre 2 — Configurations et calcul', '« Configuration », « Étape de calcul », « Machine des mots de longueur paire » : déroule le calcul sur 1111.', 'apprendre'), (60, 'TD 1 — Machines de Turing', 'Refais le premier exercice du TD 1 sans regarder le corrigé, puis compare.', 'exercice')], '2026-12-14': [(60, 'Chapitre 2 — Langage reconnu et décidable', '« Langage reconnu », « Langage décidable », « Machine qui ajoute 1 à un nombre binaire ».', 'apprendre'), (60, 'Devoir — Ex. 1 Q1', "Explique avec tes mots pourquoi une machine de Turing peut décider l'ensemble stable (thèse de Church-Turing, algorithme qui s'arrête toujours).", 'devoir')], '2026-12-15': [(60, 'Devoir — Ex. 1 Q2 : les états', "Décris l'idée de la machine : quels états, quelles transitions, comment elle teste chaque arête.", 'devoir'), (60, "Devoir — Ex. 1 Q2 : nombre d'actions", "Estime le nombre d'actions élémentaires en fonction de n et m, puis rédige.", 'devoir')], '2026-12-16': [(60, 'Devoir — Partie II : 10 insertions', "Tableau dynamique : calcule le coût de chaque insertion jusqu'à la 10e (capacité paire ×2, impaire ×3).", 'devoir'), (60, 'Devoir — Partie II : coût total', "Coût total pour N insertions, puis complexité d'une insertion.", 'devoir')], '2026-12-17': [(90, 'Devoir — Relecture complète', 'Relis tout le devoir du début à la fin, mets en forme, vérifie chaque formule.', 'devoir'), (30, 'Devoir — Dernières questions', 'Liste ce qui te fait encore douter et vérifie-le avec Claude.', 'devoir')], '2026-12-18': [(30, 'Rendre le devoir', "Dépose le devoir. C'est le jour J.", 'devoir'), (30, 'Fiche 1 — Reprise', 'Log = compter les divisions ; exposant = log_b a, pas a ; M(0) = 0.', 'revision'), (45, 'Fiche 1 — Déroulage : Hanoï', '« Complexité des tours de Hanoï » : joue à 3 disques sur papier, puis déroule T(n) = 2T(n−1) + 1.', 'apprendre')], '2026-12-21': [(60, 'Fiche 1 — Fibonacci', "Dessine l'arbre des appels de F(5) (15 appels), puis écris la version itérative avec une boucle.", 'apprendre'), (45, 'TD 5 — Ex. 1 sans corrigé', 'Puissance1, 2, 3 : refais tout, puis compare au corrigé.', 'exercice')], '2026-12-22': [(60, 'TD 5 — Ex. 2 et 3 sans corrigé', 'Hanoï et Fibonacci, puis compare.', 'exercice'), (45, 'Fiche 4 — Définitions et frontière 2 / 3', '« Vocabulaire des problèmes NP-complets classiques » et « Frontière entre 2 et 3 ».', 'apprendre')], '2026-12-23': [(45, 'Fiche 4 — Pseudo-polynomial et stratégies', '« Complexité pseudo-polynomiale » et « Quatre stratégies face à un problème NP-difficile ».', 'apprendre'), (60, 'Fiche 4 — Énumérer, évaluer SAT', 'TSP à 4 villes, sac à dos à 4 objets, évaluer une formule 3-SAT : refais les trois.', 'apprendre')], '2026-12-24': [(45, 'Fiche 4 — Méthodes C, D et pièges', 'TSP et sac à dos dans NP, plus proche voisin, pièges.', 'apprendre'), (60, 'TD 8 — Ex. 1 et 2 sans corrigé', 'SAT et ses variantes, voyageur de commerce.', 'exercice')], '2026-12-28': [(60, 'Fiche 2 — R, RE et co-RE', '« Vocabulaire de la décidabilité » avec un exemple concret par ligne (comme « chat ⇒ animal »).', 'apprendre'), (45, 'Fiche 2 — Classer les langages', '« Relations entre R, RE et co-RE » et le tableau de classement des langages.', 'apprendre')], '2026-12-29': [(60, 'Fiche 2 — Diagonalisation', "« Le langage diagonal n'est pas RE » : refais les 5 étapes sans regarder.", 'apprendre'), (45, 'Chapitre 3 — Langage diagonal', "« Codage des machines de Turing », « Langage diagonal », « Preuve de l'indécidabilité du langage diagonal ».", 'apprendre')], '2026-12-30': [(60, 'Fiche 2 — Réductions ≤m', "« Réduction de l'acceptation à l'arrêt » : les deux sens.", 'apprendre'), (45, 'Fiche 5 — Contraposée', '« Contraposée dans une réduction », « Règles de logique usuelles ».', 'apprendre')], '2026-12-31': [(60, 'Fiche 2 — Théorème de Rice', '« Appliquer le théorème de Rice » + les 3 exemples (vide, fini, 101 états).', 'apprendre'), (45, 'Fiche 2 — Classer un langage', "Méthode D + « Classe du complémentaire de l'arrêt ».", 'apprendre')], '2027-01-04': [(60, 'Fiche 2 — Pièges + TD 6 Ex. 1', 'Pièges de la décidabilité, puis TD 6 Ex. 1 sans corrigé.', 'exercice'), (45, 'TD 6 — Ex. 2 sans corrigé', 'Réductions many-one.', 'exercice')], '2027-01-05': [(60, 'TD 6 — Ex. 3 et 4 sans corrigé', 'Rice et classification RE / co-RE.', 'exercice'), (45, 'Fiche 3 — Révision', "Relis « L'essentiel », les méthodes A-B-C et les pièges.", 'revision')], '2027-01-06': [(60, 'TD 7 — Ex. 1 et 2 sans corrigé', 'P ou NP, réductions polynomiales.', 'exercice'), (45, 'TD 7 — Ex. 3 et 4 sans corrigé', 'NP-complétude, ensemble stable.', 'exercice')], '2027-01-07': [(60, 'TD 4 — Ex. 1 à 3 sans corrigé', 'Ordres de grandeur, comparaisons, processeur.', 'exercice'), (45, 'TD 4 — Ex. 4 à 7 sans corrigé', "Choix d'algorithme, boucles imbriquées.", 'exercice')], '2027-01-08': [(60, 'TD 8 — Ex. 3 à 5 sans corrigé', 'Sac à dos, coloration, stratégies.', 'exercice'), (45, 'Fiche 5 — Logique et dénombrement', 'Tables de vérité, formules de dénombrement, pièges.', 'revision')], '2027-01-11': [(60, 'Chapitre 1 — Quiz + points faibles', '« Quiz du chapitre 1 » ; insiste sur instance, problème de décision, algorithme (mécanique !).', 'revision'), (45, 'Chapitre 2 — Quiz', '« Quiz du chapitre 2 ».', 'revision')], '2027-01-12': [(60, 'Chapitre 3 — Quiz et exercices', '« Quiz du chapitre 3 » puis « Exercices du chapitre 3 ».', 'revision'), (45, 'Chapitres 4 et 5 — Quiz', '« Quiz du chapitre 4 », puis relis le chapitre 5.', 'revision')], '2027-01-13': [(60, 'Chapitres 4 et 5 — Exercices', '« Exercices du chapitre 4 » et « Exercices du chapitre 5 ».', 'exercice'), (45, 'TD 1 à 3 — Machines de Turing', 'Un exercice de chaque TD, sans corrigé.', 'exercice')], '2027-01-14': [(45, 'Pièges — Fiches 1 à 6', 'Tous les « Pièges classiques » : cache, récite, vérifie.', 'revision'), (60, 'Devoir refait — Ex. 2 à 4', 'Sans notes, en temps limité.', 'exercice')], '2027-01-15': [(120, 'Examen blanc (2 h)', 'Sujet du devoir, chronométré, sans document, comme le jour J.', 'exercice')], '2027-01-18': [(60, "Correction de l'examen blanc", 'Avec Claude, question par question.', 'revision'), (45, 'Points faibles', "Reprends ce qui a raté à l'examen blanc.", 'revision')], '2027-01-19': [(60, "Les méthodes et « L'essentiel »", 'Récite toutes les méthodes en 5 étapes et le résumé de chaque fiche.', 'revision'), (45, 'Interro avec Claude', 'Questions une par une sur tout le programme.', 'revision')]}
-
-# ---------------------------------------------------------------- Ingénierie des exigences
-IDEX = [
-("Ch. 1 — Fondamentaux", "Besoin, problème et solution ; risque de la non-qualité ; définition IEEE 610 d'une exigence.", "apprendre"),
-("Ch. 1 — Classer les exigences", "Types d'exigences, interne / externe, niveaux et raffinement, niveau d'abstraction.", "apprendre"),
-("Ch. 1 — Attributs", "MoSCoW, criticité, valeur métier, statut.", "apprendre"),
-("Ch. 1 — Qualité : INVEST", "Qualité des exigences, INVEST. Attention : S = Small (pas Spécifique), V = Valuable.", "apprendre"),
-("Ch. 1 — Ensemble, V&V, normes", "Qualité d'un ensemble d'exigences, vérification et validation, normes et standards.", "apprendre"),
-("Ch. 1 — Analyse métier et processus", "Analyse métier, processus connexes, processus générique d'ingénierie des exigences.", "apprendre"),
-("Ch. 1 — Développement et gestion", "Facteurs de variation, facteurs nuisibles, développement contre gestion des exigences, rôles.", "apprendre"),
-("Ch. 1 — Cycle en V, Agile, Scrum", "Cycle en V et Agile, Scrum, ingénierie des exigences en Agile.", "apprendre"),
-("Ch. 1 — User stories", "User story, critères d'acceptation, hiérarchie agile, bonnes pratiques, facteurs de réussite.", "apprendre"),
-("Ch. 1 — Risques", "Risque projet et risque produit, rédiger un risque (probabilité × impact).", "apprendre"),
-("Ch. 1 — Exercice corrigé + Fiche 1", "Refais l'exercice corrigé du chapitre 1, puis la Fiche 1 sans regarder.", "exercice"),
-("Ch. 2 — Développement et élicitation", "Étapes du développement des exigences, élicitation.", "apprendre"),
-("Ch. 2 — Parties prenantes", "Partie prenante, client, contrat, vision du projet.", "apprendre"),
-("Ch. 2 — Identifier les parties prenantes", "Procédure, les 14 questions, acteurs autour de l'ingénieur, mindmap YouBank.", "apprendre"),
-("Ch. 2 — SMART", "SMART et « Rédiger un objectif SMART ». Compare avec INVEST : écris les deux acronymes côte à côte.", "apprendre"),
-("Ch. 2 — Techniques d'élicitation", "Demander, réunir, s'immerger, s'appuyer sur l'existant.", "apprendre"),
-("Ch. 2 — Choisir une technique", "Quelle technique pour quelle situation ; fais-toi 3 cas pratiques.", "apprendre"),
-("Ch. 2 — Fonctionnel et ISO 25010", "Exigences fonctionnelles / non fonctionnelles, les 8 caractéristiques ISO 25010.", "apprendre"),
-("Ch. 2 — Décrire les exigences", "Les 4 approches, gabarits de phrases, modèles graphiques.", "apprendre"),
-("Ch. 2 — Synthèse et questions", "Questions de révision du chapitre 2, sans regarder les réponses.", "exercice"),
-("Méthode — Réussir une étude de cas", "« Réussir une étude de cas d'exigences » : apprends l'ordre objectifs → risques → parties prenantes → exigences.", "apprendre"),
-("YouBank 02 — Objectifs métier", "Fais l'étude de cas 02 seul, objectifs SMART.", "exercice"),
-("YouBank 03 — Parties prenantes", "Fais l'étude de cas 03 seul.", "exercice"),
-("YouBank 04 — Besoins métier", "Fais l'étude de cas 04 seul.", "exercice"),
-("YouBank 05 — Risques produit / projet", "Fais l'étude de cas 05 seul.", "exercice"),
-("YouBank 06 — Processus en BPMN", "Fais l'étude de cas 06 seul.", "exercice"),
-("YouBank 07 — Spécifications", "Fais l'étude de cas 07 seul, avec les gabarits de phrases.", "exercice"),
-("Devoir 1 — Relecture des corrections", "Relis ton devoir 1 (prélèvement à la source) et ses corrections.", "revision"),
-("Points faibles — INVEST contre SMART", "Interro éclair : S et V d'INVEST, S d'SMART. 10 questions.", "revision"),
-("Points faibles — Vrai / faux", "Vrai / faux sur le chapitre 1 : écris TOUJOURS la correction d'une affirmation fausse.", "revision"),
-("Révision — Concept et attributs", "Interro (app Interro) sur concept d'exigence et attributs.", "revision"),
-("Révision — Élicitation et description", "Interro sur le chapitre 2, parties 4 à 6.", "revision"),
-("Étude de cas complète chronométrée", "Une étude de cas YouBank de bout en bout, en temps limité.", "exercice"),
-("Correction de l'étude de cas", "Avec Claude, partie par partie.", "revision"),
-("Révision — Pièges QCM", "Notes taguées piege-qcm de la matière.", "revision"),
-]
-
-# ---------------------------------------------------------------- Algorithmes sur les graphes et combinatoire
-AGC = [
-("Graphes — Vocabulaire", "Sommets, arêtes, arcs, degré, orienté / non orienté (ton cours AGC, chapitre I).", "apprendre"),
-("Graphes — Complémentaire et inverse", "Refais le Devoir 1, Ex. 1 Q1 et Q3 sans regarder ta copie.", "exercice"),
-("Graphes — Composantes connexes", "Devoir 1, Ex. 1 Q2 et Q4 sans regarder.", "exercice"),
-("Graphes — Fortement connexes", "Devoir 1, Ex. 1 Q5 : cherche les circuits.", "exercice"),
-("Graphes — Coloration et biparti", "Devoir 1, Ex. 2 ; « Graphe 2-coloriable ».", "exercice"),
-("Graphes — Parcours BFS et DFS", "Déroule un BFS et un DFS à la main sur un graphe de 6 sommets.", "apprendre"),
-("Prog. linéaire — Les bases", "Variables, contraintes, fonction objectif (ExosProgLin, chapitre II).", "apprendre"),
-("Prog. linéaire — Ex. 1 yaourts : modéliser", "Écris le programme linéaire des yaourts.", "exercice"),
-("Prog. linéaire — Formes canonique et standard", "Max et ≤ pour la canonique ; variables d'écart pour la standard.", "apprendre"),
-("Prog. linéaire — Ex. 1 : les deux formes", "Mets le programme des yaourts sous les deux formes.", "exercice"),
-("Prog. linéaire — Résolution graphique", "Tracer les contraintes, le polygone, faire glisser la droite objectif.", "apprendre"),
-("Prog. linéaire — Ex. 2 sites internet", "Résolution graphique.", "exercice"),
-("Prog. linéaire — Ex. 5 minimisation", "Résolution graphique d'une minimisation.", "exercice"),
-("Prog. linéaire — Ex. 3 réécriture", "Réécrire un programme (égalités, variables ≤ 0).", "exercice"),
-("Simplexe — Principe", "Variables de base et hors base, N, B, A, b, c, v.", "apprendre"),
-("Simplexe — Premier pivot", "Déroule le simplexe sur l'Ex. 1.", "exercice"),
-("Simplexe — Jusqu'à l'optimum", "Termine l'Ex. 1 au simplexe.", "exercice"),
-("Ex. 4 aliment pour bétail", "Refais-le seul : réduire à 2 variables, résoudre graphiquement (29,4 par tonne).", "exercice"),
-("Ex. 4 au simplexe", "Question 4.3.", "exercice"),
-("Ex. 2 au simplexe", "Sites internet au simplexe.", "exercice"),
-("Révision — Graphes", "Refais le Devoir 1 en entier, sans ta copie.", "revision"),
-("Révision — Modélisation", "Modélise un problème nouveau (demande-le à Claude).", "revision"),
-("Révision — Formes et graphique", "Un exercice de chaque type.", "revision"),
-("Révision — Simplexe", "Un simplexe complet sans aide.", "revision"),
-]
-AGC_FILL = [("Révision AGC — Exercice au choix", "Refais un exercice où tu as hésité (graphes ou programmation linéaire).", "revision")]
-
-# ---------------------------------------------------------------- Anglais
-EN = [
-("Grammaire — Présent simple", "Note « Présent simple » + 10 phrases à écrire.", "apprendre"),
-("Vocabulaire — La famille", "Note « Vocabulaire anglais - la famille » : cache la traduction, récite.", "apprendre"),
-("Grammaire — To be", "Note « Verbe to be » + 10 phrases.", "apprendre"),
-("Vocabulaire — L'école", "Note « Vocabulaire anglais - l'école ».", "apprendre"),
-("Grammaire — a, an, the", "Note « Articles a, an, the » + exercices.", "apprendre"),
-("Vocabulaire — La routine", "Note « Vocabulaire anglais - la routine ».", "apprendre"),
-("Expression — Vie perso / vie pro", "Relis ton exercice « Equilibre vie personnelle - professionnelle » et réécris un paragraphe.", "exercice"),
-("Expressions utiles", "Saluer, se présenter : dis-les à voix haute.", "apprendre"),
-]
-
-def pick(seq, i, fill=None):
-    if i < len(seq):
-        return seq[i]
-    if fill:
-        return fill[0]
-    return seq[len(seq) - 8 + (i - len(seq)) % 8] if len(seq) >= 8 else seq[i % len(seq)]
-
-
-ESSENTIEL = ("Fiche 3", "Fiche 6", "Examen blanc", "Correction de l'examen", "Indécidable", "Points faibles", "INVEST", "SMART",
-             "YouBank", "étude de cas", "Étude de cas", "Chapitre 2 —", "Rattrapage", "Veille", "Pièges —", "Les méthodes", "Simplexe", "Formes canonique")
-def priority(task):
-    t = task["t"]
-    if task["s"] == "rep" or task["k"] == "devoir" or any(w in t for w in ESSENTIEL):
-        return 1
-    if task["s"] == "en" or t.startswith("Révision libre") or t.startswith("Révision AGC"):
-        return 3
-    return 2
+used = [k for keys in JOURS.values() for k in keys]
+assert len(used) == len(set(used)), "bloc placé deux fois"
+assert set(used) == set(B), sorted(set(B) ^ set(used))
 
 plan = []
-learned = {}  # date index -> list of titles learned that day
-for idx, day in enumerate(days):
-    key = day.isoformat()
-    tasks = []
-    # Reprise espacée : J-1, J-3, J-7 jours de travail
-    rev = []
-    for back in (1, 3, 7):
-        j = idx - back
-        if j >= 0:
-            rev += learned.get(j, [])
-    if rev:
-        tasks.append({"s": "rep", "m": 15, "t": "Reprise espacée",
-                      "d": "Sans regarder, explique en 1 phrase chacun : " + " · ".join(rev[:6]) + ". Vérifie ensuite dans tes notes.",
-                      "k": "revision"})
-    before = day <= DEVOIR
-    if day >= MARGE:
-        marge = [{"s": "rep", "m": 120, "t": "Marge — Rattrapage", "d": "Rattrape d'abord tout ce qui est « En retard », du plus ancien au plus récent. S'il ne reste rien, passe aux révisions libres.", "k": "marge"}]
-        for s_, name in (("ep", "Évaluation de programmes"), ("idex", "Ingénierie des exigences"), ("agc", "Graphes et combinatoire")):
-            marge.append({"s": s_, "m": 45, "t": "Révision libre — " + name, "d": "Les notes taguées piege-qcm et tes points faibles de la matière.", "k": "marge"})
-        marge.append({"s": "en", "m": 30, "t": "Révision libre — Anglais", "d": "Vocabulaire et grammaire de ton choix.", "k": "marge"})
-        if day == days[-1]:
-            marge = [{"s": "rep", "m": 60, "t": "Veille d'examen", "d": "Relis seulement les résumés et les pièges. Prépare tes affaires, couche-toi tôt.", "k": "marge"}]
-        for n, task in enumerate(marge):
-            task["id"] = f"{day.isoformat()}-{n}"
-            task["p"] = priority(task)
-        plan.append({"date": day.isoformat(), "marge": True, "tasks": marge})
-        learned[idx] = []
+prev_learned = []
+for key in days:
+    if key in MARGE_JOURS:
+        veille = key == days[-1]
+        app = {"s": "rep", "m": 30 if veille else 60, "p": 2 if veille else 1, "k": "revision",
+               "t": "Répétition espacée — appli Interro",
+               "d": "Répétition légère, 30 minutes au plus." if veille else "Fais tes révisions du jour dans ton appli Interro."}
+        tasks = [app] + [{"s": s, "m": m, "p": p, "k": "marge", "t": t, "d": dsc} for s, m, p, t, dsc in MARGE_JOURS[key]]
+        for n, t in enumerate(tasks):
+            t["id"] = f"v2-{key}-{n}"
+        plan.append({"date": key, "marge": True, "tasks": tasks})
+        prev_learned = []
         continue
-    for m, t, dsc, k in EP.get(key, []):
-        tasks.append({"s": "ep", "m": m, "t": t, "d": dsc, "k": k})
-    t, dsc, k = IDEX[idx] if idx < len(IDEX) else IDEX[-1]
-    tasks.append({"s": "idex", "m": 60 if before else 75, "t": t, "d": dsc, "k": k})
-    t, dsc, k = AGC[idx] if idx < len(AGC) else AGC_FILL[0]
-    tasks.append({"s": "agc", "m": 60 if before else 75, "t": t, "d": dsc, "k": k})
-    t, dsc, k = EN[idx % len(EN)]
-    tasks.append({"s": "en", "m": 30, "t": t, "d": dsc, "k": k})
-    for n, task in enumerate(tasks):
-        task["id"] = f"{key}-{n}"
-        task["p"] = priority(task)
-    learned[idx] = [x["t"] for x in tasks if x["k"] == "apprendre" and x["s"] in ("ep", "idex", "agc")]
+    blocks = [dict(B[k]) for k in JOURS[key]]
+    desc = "Fais tes révisions du jour dans ton appli Interro (répétition espacée)."
+    if prev_learned:
+        desc += " Ajoute-y ce que tu as vu hier : " + " · ".join(prev_learned) + "."
+    tasks = [{"s": "rep", "m": 60, "p": 1, "k": "revision", "t": "Répétition espacée — appli Interro", "d": desc}] + blocks
+    for n, t in enumerate(tasks):
+        t["id"] = f"v2-{key}-{n}"
     plan.append({"date": key, "tasks": tasks})
+    prev_learned = [b["t"] for b in blocks if b["s"] in EXAM_SUBJECTS and b["k"] == "apprendre"]
 
-out = {"marge": MARGE.isoformat(), "generated": dt.date.today().isoformat(), "devoir": DEVOIR.isoformat(), "exam": EXAM.isoformat(), "days": plan}
+out = {"marge": MARGE.isoformat(), "generated": dt.date.today().isoformat(), "devoir": DEVOIR.isoformat(),
+       "exam": EXAM.isoformat(), "days": plan}
 json.dump(out, sys.stdout, ensure_ascii=False, separators=(",", ":"))
-tot = [sum(t["m"] for t in p["tasks"]) for p in plan]
-print(f"\n{len(plan)} jours, min {min(tot)} max {max(tot)} moy {sum(tot)/len(tot):.0f} min", file=sys.stderr)
-print("IDEX", len(IDEX), "AGC", len(AGC), file=sys.stderr)
+
+# Contrôles affichés sur la sortie d'erreur
+for p in plan:
+    tot = sum(t["m"] for t in p["tasks"])
+    ess = sum(t["m"] for t in p["tasks"] if t["p"] == 1)
+    print(f"{p['date']} {'marge' if p.get('marge') else '     '} total {tot:3d} min, essentiels {ess:3d}", file=sys.stderr)
+subj = {}
+for p in plan:
+    for t in p["tasks"]:
+        subj[t["s"]] = subj.get(t["s"], 0) + t["m"]
+print({s: f"{m / 60:.1f} h" for s, m in subj.items()}, file=sys.stderr)
