@@ -1,4 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planning partiels 2027</title>
+<meta name="claude:search" content="Planning de révision jour par jour jusqu'aux partiels de janvier : chaque journée liste des blocs de travail par matière, avec leur durée et leur priorité, à cocher quand ils sont finis. Un calendrier montre l'avancement de chaque jour, les retards et la semaine de révision finale ; des barres suivent l'avancement par matière. Sorte d'agenda de révisions ou de liste de tâches d'examens.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -17,6 +23,8 @@
   --idex: #0f8a7e;
   --agc: #b9730d;
   --en: #c2416b;
+  --alo: #8b3fc0;
+  --fdt: #4f7f16;
   --rep: #6b7385;
   --late: #c43d2f;
   --late-soft: #fbe6e3;
@@ -27,17 +35,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #12141b; --surface: #1b1e28; --surface-2: #242836; --fg: #e8eaf1; --muted: #9aa1b3; --line: #2f3444;
-    --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --rep: #9aa1b3;
+    --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --alo: #c48cf2; --fdt: #9ccc5a; --rep: #9aa1b3;
     --late: #ff7a6b; --late-soft: #3a1f1d; --ok: #5ccf8c; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #12141b; --surface: #1b1e28; --surface-2: #242836; --fg: #e8eaf1; --muted: #9aa1b3; --line: #2f3444;
-  --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --rep: #9aa1b3;
+  --accent: #8d9bff; --accent-soft: #262c52; --ep: #8d9bff; --idex: #3fc7b8; --agc: #f0a83a; --en: #f07aa0; --alo: #c48cf2; --fdt: #9ccc5a; --rep: #9aa1b3;
   --late: #ff7a6b; --late-soft: #3a1f1d; --ok: #5ccf8c; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; margin: 0; line-height: 1.5; }
 .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 h1 { font-size: 1.55rem; letter-spacing: -0.01em; }
@@ -50,7 +58,7 @@ h2 { font-size: 1.1rem; }
 .counter.hot b { color: var(--late); }
 .bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
-.status { font-size: 0.78rem; color: var(--muted); }
+.status { font-size: 0.82rem; color: var(--muted); }
 .daynav { display: flex; align-items: center; gap: 8px; }
 .daynav h2 { flex: 1; min-width: 0; font-size: 1.25rem; }
 .daynav h2 small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.82rem; color: var(--muted); }
@@ -68,8 +76,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .task:last-child { border-bottom: 0; }
 .task input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--c); cursor: pointer; }
 .task .body { min-width: 0; display: grid; gap: 3px; }
-.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.75rem; }
-.chip { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c); }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.8125rem; }
+.chip { font-weight: 600; color: var(--c); }
 .dur { color: var(--muted); font-variant-numeric: tabular-nums; }
 .kind { color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; }
 .kind.devoir { color: var(--late); border-color: currentColor; }
@@ -78,7 +86,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prio.p2 { background: var(--surface-2); color: var(--fg); }
 .prio.p3 { color: var(--muted); border: 1px dashed var(--line); }
 .task.p3 { background: var(--bg); }
-.sep { padding: 6px 16px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); list-style: none; }
+.sep { padding: 6px 16px; font-size: 0.8125rem; font-weight: 600; color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line); list-style: none; }
 .task .title { font-weight: 600; }
 .task .desc { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
 .task.done .title, .task.done .desc { text-decoration: line-through; opacity: 0.55; }
@@ -88,8 +96,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .late .task .meta .from { color: var(--late); }
 .cal { display: grid; gap: 6px; }
 .calrow { display: grid; grid-template-columns: 52px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
-.calrow .wk { font-size: 0.72rem; color: var(--muted); align-self: center; }
-.calhead { font-size: 0.72rem; color: var(--muted); text-align: center; }
+.calrow .wk { font-size: 0.8125rem; color: var(--muted); align-self: center; }
+.calhead { font-size: 0.8125rem; color: var(--muted); text-align: center; }
 .cell { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px 6px; text-align: center; font-variant-numeric: tabular-nums; display: grid; gap: 4px; min-height: 46px; }
 .cell.off { background: transparent; border-style: dashed; color: var(--muted); cursor: default; }
 .cell .n { font-weight: 600; font-size: 0.85rem; }
@@ -111,7 +119,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.88rem; }
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <h1>Planning partiels 2027</h1>
@@ -135,9 +144,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   </section>
 
   <section class="panel" aria-labelledby="calTitle">
-    <h2 id="calTitle">Du 30 novembre au 27 janvier</h2>
+    <h2 id="calTitle">Du 14 décembre au 27 janvier</h2>
     <div class="cal" id="cal"></div>
-    <p class="note">Bordure rouge : rendu du devoir d'Évaluation de programmes. Cases bleutées : semaine de marge. Case foncée : examens. Barre rouge : jour passé pas terminé.</p>
+    <p class="note">Bordure rouge : rendu du devoir d'Évaluation de programmes. Cases bleutées : semaine de révision. Case foncée : examens. Barre rouge : jour passé pas terminé.</p>
   </section>
 
   <section class="panel" aria-labelledby="subjTitle">
@@ -148,16 +157,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <section class="panel" aria-labelledby="rulesTitle">
     <h2 id="rulesTitle">Les règles</h2>
     <ol class="rules">
+      <li>Chaque jour commence par <strong>1 h de répétition espacée</strong> dans ton appli Interro. Elle s'ajoute aux cours, elle ne les remplace pas.</li>
       <li>Chaque jour est trié par priorité : <strong>Essentiel</strong>, puis <strong>Important</strong>, puis <strong>Si tu as le temps</strong>. Fais les blocs dans cet ordre.</li>
       <li>Une journée est réussie quand <strong>tous les Essentiels</strong> sont cochés. Un « Si tu as le temps » non fait ne passe jamais en retard.</li>
       <li>Un bloc n'est coché que s'il est <strong>vraiment fini</strong>. Sinon, il passe dans « En retard ».</li>
       <li>Le retard se rattrape <strong>avant</strong> la séance du jour : les Essentiels en retard d'abord, du plus ancien au plus récent.</li>
       <li>« Sans corrigé » veut dire : tu cherches au moins 15 minutes avant de regarder la solution.</li>
-      <li>La semaine du 20 au 26 janvier est une <strong>marge</strong> : elle sert d'abord à rattraper le retard, ensuite à réviser librement.</li>
+      <li>Les devoirs sont ton travail. Pour celui d'Évaluation de programmes, Claude t'explique et te questionne, mais c'est toi qui rédiges. Le DM2 d'AGC interdit l'IA : tu le fais seul.</li>
+      <li>La semaine du 20 au 26 janvier est une <strong>semaine de révision</strong> : rattrapage d'abord, puis révision de chaque matière.</li>
       <li>Pas de travail le week-end. Le 25 décembre et le 1er janvier sont libres.</li>
     </ol>
-    <p class="note">Le planning est ajusté au fur et à mesure avec ce que tu donnes à Claude : plans de cours, nouvelles dates, nouveaux devoirs. Ta progression cochée est conservée.</p>
-    <p class="note">Algorithmes sur les graphes et combinatoire : planning provisoire, construit sur ton devoir 1 et les exercices de programmation linéaire. Envoie le plan de ton cours à Claude pour l'ajuster.</p>
+    <p class="note">Le planning repart de zéro le 14 décembre. Les blocs renvoient aux notes de ton coffre Obsidian et à la « Fiche de révision » de chaque matière.</p>
+    <p class="note">À vérifier, puis à donner à Claude pour ajuster : la date de rendu du DM2 d'AGC et de l'étude de cas ISTQB, et les coefficients des examens. L'anglais n'est pas à l'examen : un bloc par semaine pour les rendus en ligne et la participation.</p>
   </section>
 </div>
 
@@ -167,15 +178,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   const PLAN = JSON.parse(document.getElementById("plan-data").textContent);
   const DAYS = PLAN.days;
   const SUBJ = {
-    rep: { name: "Reprise", c: "var(--rep)" },
+    rep: { name: "Répétition et marge", c: "var(--rep)" },
     ep: { name: "Évaluation de programmes", c: "var(--ep)" },
-    idex: { name: "Ingénierie des exigences", c: "var(--idex)" },
     agc: { name: "Graphes et combinatoire", c: "var(--agc)" },
+    alo: { name: "Architectures logicielles", c: "var(--alo)" },
+    fdt: { name: "Fondement du test", c: "var(--fdt)" },
+    idex: { name: "Ingénierie des exigences", c: "var(--idex)" },
     en: { name: "Anglais", c: "var(--en)" },
   };
   const KIND = { apprendre: "apprendre", devoir: "devoir", exercice: "exercice", revision: "révision", marge: "marge" };
   const PRIO = { 1: "Essentiel", 2: "Important", 3: "Si tu as le temps" };
-  const LS_KEY = "planning-partiels-done";
+  const LS_KEY = "planning-partiels-v2-done";
   const done = new Map();
   let db = null;
   let saving = Promise.resolve();
@@ -285,7 +298,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     const rel = dayDiff(todayIso, d.date);
     title.append(el("small", null, rel === 0 ? "Aujourd'hui" : rel === 1 ? "Demain" : rel === -1 ? "Hier" : rel > 0 ? `Dans ${rel} jours` : `Il y a ${-rel} jours`));
     const card = document.getElementById("dayCard"); card.replaceChildren();
-    if (d.marge) card.append(el("div", "banner info", "Semaine de marge : rattrape d'abord le retard, puis révise librement."));
+    if (d.marge) card.append(el("div", "banner info", "Semaine de révision : rattrape d'abord le retard, puis révise chaque matière."));
     if (d.date === PLAN.devoir) card.append(el("div", "banner", "Jour du rendu du devoir d'Évaluation de programmes."));
     if (todayIso > PLAN.days[PLAN.days.length - 1].date && current === DAYS.length - 1) card.append(el("div", "banner info", "Les révisions sont terminées. Bonne chance pour les examens du 27 janvier."));
     else if (DAYS.findIndex((x) => x.date >= todayIso) === current && d.date !== todayIso) card.append(el("div", "banner info", "Pas de séance aujourd'hui : voici la prochaine."));
@@ -342,7 +355,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   function renderSubjects() {
     const box = document.getElementById("subjects"); box.replaceChildren();
-    ["ep", "idex", "agc", "en", "rep"].forEach((s) => {
+    ["ep", "agc", "alo", "fdt", "idex", "en", "rep"].forEach((s) => {
       const ts = allTasks.filter((t) => t.s === s);
       const tot = ts.reduce((a, t) => a + t.m, 0);
       const dn = ts.filter((t) => done.has(t.id)).reduce((a, t) => a + t.m, 0);
@@ -375,7 +388,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
       const online = new Set(snap.docs.filter((d) => d.exists && d.data() && d.data().done).map((d) => d.id));
       if (first && !snap.metadata.fromCache) {
         first = false;
-        if (!snap.empty) { /* la progression en ligne fait foi */ } else
+        if (snap.docs.length > 0) { /* la progression en ligne fait foi */ } else
         { // première connexion : on envoie les cases cochées sur cet appareil
         const pending = [...done.keys()].filter((id) => !online.has(id));
         pending.forEach((id) => { saving = saving.then(() => db.doc("progress/" + id).set({ done: true, at: new Date().toISOString() }).catch(() => {})); online.add(id); });
@@ -387,3 +400,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
   })();
 })();
 </script>
+</body>
+</html>

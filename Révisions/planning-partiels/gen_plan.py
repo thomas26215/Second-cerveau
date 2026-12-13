@@ -187,14 +187,10 @@ bloc("F12", "fdt", 60, 2, "apprendre", "Ch. 5 — Risques, pilotage et défauts"
      "« Risque en test », « Analyse et contrôle des risques produit », « Pilotage, contrôle et clôture des tests », « Métriques de test », « Rapports de test et communication », « Gestion de la configuration », « Gestion des défauts et rapport de défaut ».")
 bloc("F13", "fdt", 30, 2, "apprendre", "Ch. 6 — Outils de test",
      "« Outils de test », « Bénéfices et risques de l'automatisation des tests ».")
-bloc("F14", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q1 à Q9",
-     "Régulateur de vitesse (Etude_de_cas_ISTQB_Fondation_V4.0_Enoncé) : variables, calibrations, logique. Réponds dans Template_Reponse_Etude_de_cas.xlsx. Date de rendu à vérifier.")
-bloc("F15", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q10 à Q14",
-     "Partitions d'équivalence et valeurs limites de VEHICLE_SPEED.")
-bloc("F16", "fdt", 60, 2, "exercice", "Étude de cas ISTQB — Q15 à Q23",
-     "Combinatoires et MC/DC, puis estimation du nombre de tests.")
-bloc("F17", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Q24 à Q26",
-     "Fiche de test (Template Fiche de Tests.xlsx) et exécution sur le simulateur EXPLEO_CC (Windows), puis compare avec Corrige_Reponse_Etude_de_cas.xlsx et Corrige_Fiche_de_Tests.xlsx.")
+bloc("F14", "fdt", 45, 1, "devoir", "Étude de cas ISTQB — Finir ton rendu",
+     "Le rendu est prêt dans ~/Documents/Rendu_ISTQB_Etude_de_cas. Rejoue toi-même les 5 tests NOK (mono ~/Téléchargements/EXPLEO_CC_201020.exe), ouvre et enregistre les deux fichiers dans Excel, ajoute ton nom si c'est demandé. Date de rendu à vérifier.")
+bloc("F15", "fdt", 45, 2, "exercice", "Étude de cas ISTQB — Comprendre les réponses",
+     "Relis Reponses_Etude_de_cas.xlsx de Q10 à Q23 : refais à la main une partition, les valeurs limites de VEHICLE_SPEED et un tableau MC/DC, puis compare.")
 bloc("F18", "fdt", 45, 1, "exercice", "Questions d'entraînement Expleo",
      "« FDT - Testeur Certifié Niveau Fondation_V4.0_260923_Enoncés » : réponds sans regarder, puis vérifie avec les notes du chapitre.")
 bloc("F19", "fdt", 180, 1, "exercice", "Examen blanc de FDT (3 h)",
@@ -250,18 +246,18 @@ JOURS = {
     "2026-12-16": ["DV7", "DV8", "DV9", "F1", "F2"],
     "2026-12-17": ["DV10", "DV11", "DV12", "I1", "I2"],
     "2026-12-18": ["DV13", "A3", "L3", "N1"],
-    "2026-12-21": ["E1", "A4", "A5", "F3"],
+    "2026-12-21": ["E1", "A4", "A5", "F3", "F14"],
     "2026-12-22": ["A6", "L4", "I3", "F4"],
     "2026-12-23": ["E2", "A7", "L5", "I4"],
     "2026-12-24": ["A8", "F5", "L6", "N2"],
     "2026-12-28": ["E3", "A9", "A10", "I5"],
     "2026-12-29": ["A11", "A12", "L7", "F6"],
     "2026-12-30": ["E4", "A13", "A14", "I6"],
-    "2026-12-31": ["DM1", "L8", "F14", "N3"],
+    "2026-12-31": ["DM1", "L8", "N3"],
     "2027-01-04": ["DM2", "F7", "I7"],
     "2027-01-05": ["DM3", "G1", "F8", "L9", "E5"],
     "2027-01-06": ["E6", "G2", "I8", "L10"],
-    "2027-01-07": ["G3", "F9", "F15", "I9", "I14"],
+    "2027-01-07": ["G3", "F9", "I9", "I14"],
     "2027-01-08": ["E7", "G4", "L11", "F10", "N4"],
     "2027-01-11": ["G5", "G6", "F11", "I10"],
     "2027-01-12": ["A15", "L12", "I11"],
@@ -269,7 +265,7 @@ JOURS = {
     "2027-01-14": ["L15", "F18", "I13"],
     "2027-01-15": ["F19", "L16", "N5"],
     "2027-01-18": ["F20", "E9", "I15", "L14"],
-    "2027-01-19": ["E10", "I16", "F16", "F17", "I17", "E8"],
+    "2027-01-19": ["E10", "I16", "F15", "I17", "E8"],
 }
 
 RATTRAPAGE = "Rattrape d'abord les blocs « En retard », les Essentiels en premier. S'il ne reste rien, révise la matière où tu te sens le plus faible."
