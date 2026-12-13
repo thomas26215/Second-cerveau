@@ -31,7 +31,7 @@ Fil conducteur : une fois les exigences élicitées, il faut les **analyser** (e
 
 ### a) Estimation de la charge
 
-x
+![[Estimation de la charge des exigences]]
 
 ### b) Priorisation des exigences 🎯
 
