@@ -10,14 +10,18 @@
     "highTextContrast": false
   },
   "knownTags": {
+    "agc": 25,
+    "alo": 26,
     "anglais": 1,
     "concept": 2,
     "cours": 3,
     "definition": 15,
+    "design-pattern": 27,
     "evalprog": 16,
     "excalidraw": 17,
     "exemple": 4,
     "exercice": 5,
+    "fdt": 28,
     "fiche": 24,
     "formule": 6,
     "histoire": 18,
