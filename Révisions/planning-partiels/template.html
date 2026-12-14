@@ -80,7 +80,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip { font-weight: 600; color: var(--c); }
 .dur { color: var(--muted); font-variant-numeric: tabular-nums; }
 .kind { color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0 7px; }
-.kind.devoir { color: var(--late); border-color: currentColor; }
 .prio { font-weight: 600; border-radius: 4px; padding: 0 6px; }
 .prio.p1 { background: var(--fg); color: var(--bg); }
 .prio.p2 { background: var(--surface-2); color: var(--fg); }
@@ -95,7 +94,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .late summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; color: var(--late); }
 .late .task .meta .from { color: var(--late); }
 .cal { display: grid; gap: 6px; }
-.calrow { display: grid; grid-template-columns: 52px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.calrow { display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 5px; align-items: stretch; }
 .calrow .wk { font-size: 0.8125rem; color: var(--muted); align-self: center; }
 .calhead { font-size: 0.8125rem; color: var(--muted); text-align: center; }
 .cell { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px 6px; text-align: center; font-variant-numeric: tabular-nums; display: grid; gap: 4px; min-height: 46px; }
@@ -105,7 +104,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cell .mini i { display: block; height: 100%; background: var(--ok); }
 .cell.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cell.isToday .n { color: var(--accent); }
-.cell.devoir { border-color: var(--late); }
 .cell.exam { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .cell.behind .mini i { background: var(--late); }
 .cell.marge { background: var(--accent-soft); border-color: transparent; }
@@ -146,7 +144,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <section class="panel" aria-labelledby="calTitle">
     <h2 id="calTitle">Du 14 décembre au 27 janvier</h2>
     <div class="cal" id="cal"></div>
-    <p class="note">Bordure rouge : rendu du devoir d'Évaluation de programmes. Cases bleutées : semaine de révision. Case foncée : examens. Barre rouge : jour passé pas terminé.</p>
+    <p class="note">Cases bleutées : semaine de révision. Case foncée : examens. Cases en pointillé : jours libres. Barre rouge : jour passé pas terminé.</p>
   </section>
 
   <section class="panel" aria-labelledby="subjTitle">
@@ -157,18 +155,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <section class="panel" aria-labelledby="rulesTitle">
     <h2 id="rulesTitle">Les règles</h2>
     <ol class="rules">
-      <li>Chaque jour commence par <strong>1 h de répétition espacée</strong> dans ton appli Interro. Elle s'ajoute aux cours, elle ne les remplace pas.</li>
+      <li>Tu pars de zéro : chaque notion a un <strong>bloc « apprendre »</strong> avant ses exercices. Fais-le dans le <strong>mode Apprendre</strong> de l'appli Interro : Claude t'explique une idée à la fois, avec un exemple, puis te pose une question. Tu peux aussi demander à Claude de te faire le cours sur les notes citées. Le bloc est fini quand tu peux réexpliquer chaque note sans regarder.</li>
+      <li>Chaque jour commence par <strong>1 h de répétition espacée</strong> dans le mode Réviser de l'appli. Elle s'ajoute aux cours, elle ne les remplace pas.</li>
       <li>Chaque jour est trié par priorité : <strong>Essentiel</strong>, puis <strong>Important</strong>, puis <strong>Si tu as le temps</strong>. Fais les blocs dans cet ordre.</li>
       <li>Une journée est réussie quand <strong>tous les Essentiels</strong> sont cochés. Un « Si tu as le temps » non fait ne passe jamais en retard.</li>
       <li>Un bloc n'est coché que s'il est <strong>vraiment fini</strong>. Sinon, il passe dans « En retard ».</li>
-      <li>Le retard se rattrape <strong>avant</strong> la séance du jour : les Essentiels en retard d'abord, du plus ancien au plus récent.</li>
-      <li>« Sans corrigé » veut dire : tu cherches au moins 15 minutes avant de regarder la solution.</li>
-      <li>Les devoirs sont ton travail. Pour celui d'Évaluation de programmes, Claude t'explique et te questionne, mais c'est toi qui rédiges. Le DM2 d'AGC interdit l'IA : tu le fais seul.</li>
+      <li>Le retard se rattrape <strong>avant</strong> la séance du jour : les Essentiels en retard d'abord, du plus ancien au plus récent. Le dimanche, un bloc « Rattrapage » est prévu pour ça.</li>
+      <li>Pour un exercice : cherche au moins 15 minutes avant de regarder la correction. Si une notion bloque, retourne à sa note.</li>
+      <li>Séances aussi le <strong>week-end</strong>, environ 4 h, jusqu'au 17 janvier. Jours libres : 25 et 26 décembre, 1er janvier, 23 et 24 janvier.</li>
       <li>La semaine du 20 au 26 janvier est une <strong>semaine de révision</strong> : rattrapage d'abord, puis révision de chaque matière.</li>
-      <li>Pas de travail le week-end. Le 25 décembre et le 1er janvier sont libres.</li>
     </ol>
-    <p class="note">Le planning repart de zéro le 14 décembre. Les blocs renvoient aux notes de ton coffre Obsidian et à la « Fiche de révision » de chaque matière.</p>
-    <p class="note">À vérifier, puis à donner à Claude pour ajuster : la date de rendu du DM2 d'AGC et de l'étude de cas ISTQB, et les coefficients des examens. L'anglais n'est pas à l'examen : un bloc par semaine pour les rendus en ligne et la participation.</p>
+    <p class="note">Refait le 14 décembre pour partir de zéro. Les blocs renvoient aux notes de ton coffre Obsidian et aux sujets de TD et d'examens des cours. Les devoirs à rendre ne sont pas dans ce planning.</p>
+    <p class="note">À vérifier, puis à donner à Claude pour ajuster : les coefficients des examens.</p>
   </section>
 </div>
 
@@ -188,7 +186,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   };
   const KIND = { apprendre: "apprendre", devoir: "devoir", exercice: "exercice", revision: "révision", marge: "marge" };
   const PRIO = { 1: "Essentiel", 2: "Important", 3: "Si tu as le temps" };
-  const LS_KEY = "planning-partiels-v2-done";
+  const LS_KEY = "planning-partiels-v3-done";
   const done = new Map();
   let db = null;
   let saving = Promise.resolve();
@@ -267,8 +265,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   function renderCounters() {
     const box = document.getElementById("counters"); box.replaceChildren();
     const mk = (n, label, hot) => { const c = el("div", "counter" + (hot ? " hot" : "")); c.append(el("b", null, n), el("span", null, label)); box.append(c); };
-    const dDev = dayDiff(todayIso, PLAN.devoir), dEx = dayDiff(todayIso, PLAN.exam);
-    if (dDev >= 0) mk(dDev === 0 ? "Aujourd'hui" : "J-" + dDev, "rendu du devoir (18 déc.)", dDev <= 5);
+    const dEx = dayDiff(todayIso, PLAN.exam);
     if (dEx >= 0) mk(dEx === 0 ? "Aujourd'hui" : "J-" + dEx, "examens (27 janv.)", dEx <= 7);
     const late = lateTasks();
     mk(String(late.length), late.length === 1 ? "bloc en retard" : "blocs en retard", late.length > 0);
@@ -299,7 +296,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
     title.append(el("small", null, rel === 0 ? "Aujourd'hui" : rel === 1 ? "Demain" : rel === -1 ? "Hier" : rel > 0 ? `Dans ${rel} jours` : `Il y a ${-rel} jours`));
     const card = document.getElementById("dayCard"); card.replaceChildren();
     if (d.marge) card.append(el("div", "banner info", "Semaine de révision : rattrape d'abord le retard, puis révise chaque matière."));
-    if (d.date === PLAN.devoir) card.append(el("div", "banner", "Jour du rendu du devoir d'Évaluation de programmes."));
     if (todayIso > PLAN.days[PLAN.days.length - 1].date && current === DAYS.length - 1) card.append(el("div", "banner info", "Les révisions sont terminées. Bonne chance pour les examens du 27 janvier."));
     else if (DAYS.findIndex((x) => x.date >= todayIso) === current && d.date !== todayIso) card.append(el("div", "banner info", "Pas de séance aujourd'hui : voici la prochaine."));
     const total = d.tasks.reduce((a, t) => a + t.m, 0);
@@ -321,7 +317,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     const box = document.getElementById("cal"); box.replaceChildren();
     const head = el("div", "calrow");
     head.append(el("span", "calhead", ""));
-    ["lun", "mar", "mer", "jeu", "ven"].forEach((x) => head.append(el("span", "calhead", x)));
+    ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"].forEach((x) => head.append(el("span", "calhead", x)));
     box.append(head);
     const byDate = new Map(DAYS.map((d, i) => [d.date, i]));
     const first = parse(DAYS[0].date); first.setDate(first.getDate() - ((first.getDay() + 6) % 7));
@@ -329,18 +325,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
     for (let w = new Date(first); w <= end; w.setDate(w.getDate() + 7)) {
       const row = el("div", "calrow");
       row.append(el("span", "wk", fmtShort.format(w)));
-      for (let k = 0; k < 5; k++) {
+      for (let k = 0; k < 7; k++) {
         const day = new Date(w); day.setDate(w.getDate() + k);
         const key = iso(day);
         const i = byDate.get(key);
-        if (key === PLAN.exam) { const c = el("div", "cell exam"); c.append(el("span", "n", String(day.getDate())), el("span", null, "Exams")); row.append(c); continue; }
+        if (key === PLAN.exam) { const c = el("div", "cell exam"); c.title = "Examens"; c.setAttribute("aria-label", `${fmtLong.format(day)} : examens`); c.append(el("span", "n", String(day.getDate()))); row.append(c); continue; }
         if (i === undefined) { const c = el("div", "cell off"); c.append(el("span", "n", key < DAYS[0].date || key > PLAN.exam ? "" : String(day.getDate()))); row.append(c); continue; }
         const d = DAYS[i];
         const n = d.tasks.filter((t) => done.has(t.id)).length;
         const btn = el("button", "cell");
         if (i === current) btn.classList.add("sel");
         if (key === todayIso) btn.classList.add("isToday");
-        if (key === PLAN.devoir) btn.classList.add("devoir");
         if (d.marge) btn.classList.add("marge");
         if (key < todayIso && !d.marge && n < d.tasks.length) btn.classList.add("behind");
         btn.setAttribute("aria-label", `${fmtLong.format(day)} : ${n} sur ${d.tasks.length} blocs terminés`);
@@ -355,7 +350,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   function renderSubjects() {
     const box = document.getElementById("subjects"); box.replaceChildren();
-    ["ep", "agc", "alo", "fdt", "idex", "en", "rep"].forEach((s) => {
+    ["ep", "agc", "alo", "fdt", "idex", "rep"].forEach((s) => {
       const ts = allTasks.filter((t) => t.s === s);
       const tot = ts.reduce((a, t) => a + t.m, 0);
       const dn = ts.filter((t) => done.has(t.id)).reduce((a, t) => a + t.m, 0);
