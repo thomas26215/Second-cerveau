@@ -203,8 +203,8 @@ bloc("F1", "fdt", 30, 1, "apprendre", "L'examen de FDT",
      "Apprends « Réussir l'examen de FDT » : 80 QCM en 3 h, sans points négatifs, donc tu réponds à tout.")
 bloc("F2", "fdt", 75, 1, "apprendre", "Ch. 1 — Pourquoi tester",
      "Apprends « Objectifs du test », « Test et débogage », « Erreur, défaut, défaillance et cause racine », « Assurance qualité et contrôle qualité ». Explique la chaîne erreur, défaut, défaillance avec un exemple à toi.")
-bloc("F3", "fdt", 45, 1, "apprendre", "Ch. 1 — Les sept principes du test",
-     "Apprends « Les sept principes du test » et récite-les dans l'ordre, avec un exemple pour chacun.")
+bloc("F3", "fdt", 30, 1, "apprendre", "Ch. 1 — Les sept principes du test",
+     "Apprends « Les sept principes du test » : comprends chaque principe avec un exemple, puis relie des situations au bon principe, en QCM. Inutile de les réciter.")
 bloc("F4", "fdt", 75, 1, "apprendre", "Ch. 1 — Processus, rôles, indépendance",
      "Apprends « Activités et testware du processus de test », « Contexte du processus de test », « Traçabilité en test », « Rôles de management des tests et de testeur », « Compétences du testeur », « Approche équipe intégrée », « Indépendance du test ». Puis les questions de révision Q1 à Q7 du support Expleo (FDT - Testeur Certifié Niveau Fondation_V4.0_260923_Enoncés.pdf).")
 bloc("F5", "fdt", 60, 1, "apprendre", "Ch. 2 — Le test dans le cycle de vie",
@@ -234,7 +234,7 @@ bloc("F16", "fdt", 75, 1, "apprendre", "Ch. 5 — Planifier et estimer",
 bloc("F17", "fdt", 75, 1, "apprendre", "Ch. 5 — Risques, pilotage et défauts",
      "Apprends « Risque en test », « Analyse et contrôle des risques produit », « Pilotage, contrôle et clôture des tests », « Métriques de test », « Rapports de test et communication », « Gestion de la configuration », « Gestion des défauts et rapport de défaut ». Puis les questions Q28 à Q33.")
 bloc("F18", "fdt", 45, 1, "apprendre", "Ch. 6 — Outils de test",
-     "Apprends « Outils de test » et « Bénéfices et risques de l'automatisation des tests » (à savoir par cœur). Puis les questions Q34 et Q35.")
+     "Apprends « Outils de test » et « Bénéfices et risques de l'automatisation des tests » : sache distinguer un bénéfice d'un risque, sans les apprendre par cœur. Puis les questions Q34 et Q35.")
 bloc("F19", "fdt", 45, 2, "exercice", "Les 35 questions de révision d'une traite",
      "Support Expleo, Q1 à Q35 sans regarder tes notes. Réapprends la note de chaque question ratée.")
 bloc("F20", "fdt", 30, 1, "revision", "Pièges des QCM de FDT",
